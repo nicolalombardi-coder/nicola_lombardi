@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Christmas Rewind • Linea del Tempo 2023–2026</title>
+    <!-- Caricamento Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font eleganti: Great Vibes, Playfair Display e Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-midnight: #050b14;
+            --bg-pine: #0c1f33;
+            --gold-primary: #f6d365;
+            --gold-bright: #fff3b0;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at 18% 12%, #153250 0%, var(--bg-pine) 45%, var(--bg-midnight) 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .font-editorial {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Canvas per neve ondeggiante, stelle, bokeh e scintille al click */
+        #snow-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            transition: opacity 0.6s ease;
+        }
+
+        /* Luci ambientali sfocate con movimento fluttuante */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(115px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.62;
+            transition: opacity 0.6s ease;
+            will-change: transform, opacity;
+        }
+
+        .orb-1 {
+            animation: orbFloatOne 16s ease-in-out infinite alternate;
+        }
+
+        .orb-2 {
+            animation: orbFloatTwo 20s ease-in-out infinite alternate;
+        }
+
+        .orb-3 {
+            animation: orbFloatThree 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes orbFloatOne {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.55; }
+            50% { transform: translate(45px, 30px) scale(1.12); opacity: 0.72; }
+            100% { transform: translate(-20px, 60px) scale(0.95); opacity: 0.5; }
+        }
+
+        @keyframes orbFloatTwo {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50px, -35px) scale(1.15); opacity: 0.75; }
+            100% { transform: translate(25px, -60px) scale(0.92); opacity: 0.55; }
+        }
+
+        @keyframes orbFloatThree {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.45; }
+            100% { transform: translate(55px, -40px) scale(1.18); opacity: 0.68; }
+        }
+
+        /* Titolo principale con riflesso dorato animato */
+        .gold-shimmer-text {
+            background: linear-gradient(
+                110deg,
+                #fde68a 0%,
+                #f59e0b 22%,
+                #fffbeb 45%,
+                #f6d365 68%,
+                #fde68a 100%
+            );
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: goldShimmer 5.5s linear infinite;
+        }
+
+        @keyframes goldShimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 220% center; }
+        }
+
+        /* Pannello vetro moderno (Glassmorphism) */
+        .glass-panel {
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 100%);
+            backdrop-filter: blur(26px);
+            -webkit-backdrop-filter: blur(26px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow:
+                0 30px 70px -15px rgba(0, 0, 0, 0.7),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            transition: background 0.5s ease, border-color 0.5s ease;
+        }
+
+        /* Traccia luminosa della timeline (Desktop orizzontale) con animazione di apertura */
+        .timeline-line-desktop {
+            position: absolute;
+            top: 22px;
+            left: 8%;
+            right: 8%;
+            height: 3px;
+            background: linear-gradient(90deg,
+                rgba(246, 211, 101, 0.2) 0%,
+                rgba(246, 211, 101, 0.75) 35%,
+                rgba(246, 211, 101, 0.85) 75%,
+                rgba(251, 191, 36, 0.4) 100%
+            );
+            border-radius: 999px;
+            box-shadow: 0 0 16px rgba(246, 211, 101, 0.45);
+            overflow: hidden;
+            z-index: 1;
+            transform-origin: left center;
+            animation: drawLineHorizontal 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes drawLineHorizontal {
+            from { transform: scaleX(0); opacity: 0; }
+            to { transform: scaleX(1); opacity: 1; }
+        }
+
+        /* Impulso luminoso che scorre lungo la linea */
+        .timeline-line-desktop::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -35%;
+            width: 35%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, #fffbeb, transparent);
+            animation: lightTravel 4s ease-in-out infinite;
+        }
+
+        @keyframes lightTravel {
+            0% { left: -35%; }
+            100% { left: 105%; }
+        }
+
+        /* Traccia verticale su Mobile */
+        .timeline-line-mobile {
+            position: absolute;
+            top: 22px;
+            bottom: 22px;
+            left: 21px;
+            width: 3px;
+            background: linear-gradient(180deg,
+                rgba(246, 211, 101, 0.3),
+                rgba(246, 211, 101, 0.85),
+                rgba(246, 211, 101, 0.4)
+            );
+            box-shadow: 0 0 14px rgba(246, 211, 101, 0.4);
+            border-radius: 999px;
+            z-index: 1;
+            transform-origin: top center;
+            animation: drawLineVertical 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes drawLineVertical {
+            from { transform: scaleY(0); opacity: 0; }
+            to { transform: scaleY(1); opacity: 1; }
+        }
+
+        /* Animazione a cascata per gli elementi della timeline */
+        .stagger-item {
+            opacity: 0;
+            animation: staggerReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation-delay: var(--delay, 0s);
+        }
+
+        @keyframes staggerReveal {
+            from {
+                opacity: 0;
+                transform: translateY(24px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Pallino della linea temporale con anello radar al passaggio */
+        .timeline-dot {
+            width: 44px;
+            height: 44px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 35% 35%, #1e3a5f, #091526);
+            border: 2px solid rgba(246, 211, 101, 0.65);
+            box-shadow:
+                0 0 0 5px rgba(8, 18, 32, 0.85),
+                0 0 18px rgba(246, 211, 101, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 10;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .timeline-dot::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            border: 1.5px solid rgba(253, 230, 138, 0.7);
+            opacity: 0;
+            transform: scale(0.85);
+            pointer-events: none;
+        }
+
+        .timeline-item:hover .timeline-dot::after {
+            animation: dotRipple 1.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+        }
+
+        @keyframes dotRipple {
+            0% { transform: scale(0.95); opacity: 0.85; }
+            100% { transform: scale(1.65); opacity: 0; }
+        }
+
+        .timeline-dot-core {
+            width: 14px;
+            height: 14px;
+            border-radius: 9999px;
+            background: var(--gold-primary);
+            box-shadow: 0 0 12px var(--gold-primary);
+            transition: all 0.4s ease;
+        }
+
+        /* Stile speciale pulsante per il pallino 2026 */
+        .timeline-dot-2026 {
+            border-color: #fde68a;
+            box-shadow:
+                0 0 0 5px rgba(8, 18, 32, 0.85),
+                0 0 24px rgba(251, 191, 36, 0.7);
+        }
+
+        .timeline-dot-2026 .timeline-dot-core {
+            background: #fffbeb;
+            box-shadow: 0 0 16px #fde047, 0 0 28px #f59e0b;
+            animation: pulseCore 2s infinite ease-in-out;
+        }
+
+        @keyframes pulseCore {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.38); opacity: 0.85; }
+        }
+
+        /* Connettore verticale tra pallino e card (Desktop) */
+        .dot-stem {
+            width: 2px;
+            height: 22px;
+            background: linear-gradient(180deg, rgba(246, 211, 101, 0.7), rgba(246, 211, 101, 0.12));
+            transition: all 0.35s ease;
+        }
+
+        /* Gruppo interattivo (Pallino + Card) */
+        .timeline-item:hover .timeline-dot {
+            transform: scale(1.18);
+            border-color: #fffbeb;
+            background: radial-gradient(circle at 35% 35%, #b45309, #451a03);
+            box-shadow:
+                0 0 0 6px rgba(246, 211, 101, 0.18),
+                0 0 30px rgba(246, 211, 101, 0.85);
+        }
+
+        .timeline-item:hover .timeline-dot-core {
+            transform: scale(1.25);
+            background: #ffffff;
+        }
+
+        .timeline-item:hover .dot-stem {
+            background: linear-gradient(180deg, #fde68a, rgba(246, 211, 101, 0.5));
+        }
+
+        /* Card sottostante al pallino con riflesso diagonale e supporto tilt 3D */
+        .year-card {
+            background: linear-gradient(165deg, rgba(16, 37, 62, 0.82) 0%, rgba(8, 18, 34, 0.94) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.65);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        /* Riflesso di luce diagonale che attraversa la card all'hover */
+        .year-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 75%;
+            height: 100%;
+            background: linear-gradient(
+                105deg,
+                transparent 20%,
+                rgba(255, 251, 235, 0.14) 50%,
+                transparent 80%
+            );
+            transform: skewX(-20deg);
+            pointer-events: none;
+        }
+
+        .timeline-item:hover .year-card::after {
+            animation: cardSheen 0.85s ease forwards;
+        }
+
+        @keyframes cardSheen {
+            0% { left: -120%; }
+            100% { left: 160%; }
+        }
+
+        .year-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top center, rgba(246, 211, 101, 0.18), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .timeline-item:hover .year-card {
+            border-color: rgba(246, 211, 101, 0.65);
+            box-shadow:
+                0 22px 42px -12px rgba(0, 0, 0, 0.85),
+                0 0 28px rgba(246, 211, 101, 0.24);
+        }
+
+        .timeline-item:hover .year-card::before {
+            opacity: 1;
+        }
+
+        .timeline-item:hover .play-pill {
+            background: var(--gold-primary);
+            color: #060d18;
+            border-color: var(--gold-primary);
+            transform: scale(1.05);
+        }
+
+        /* Levitazione delicata per badge e pillole */
+        .float-gentle {
+            animation: floatGentle 3.6s ease-in-out infinite;
+        }
+
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* Cornice video cinema con respiro luminoso */
+        .cinema-frame {
+            position: relative;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1px solid rgba(246, 211, 101, 0.42);
+            box-shadow:
+                0 25px 55px -12px rgba(0, 0, 0, 0.88),
+                0 0 42px rgba(246, 211, 101, 0.16);
+            background: #030712;
+            animation: frameGlow 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes frameGlow {
+            0% {
+                border-color: rgba(246, 211, 101, 0.32);
+                box-shadow: 0 25px 55px -12px rgba(0, 0, 0, 0.88), 0 0 30px rgba(246, 211, 101, 0.12);
+            }
+            100% {
+                border-color: rgba(253, 230, 138, 0.65);
+                box-shadow: 0 25px 55px -12px rgba(0, 0, 0, 0.92), 0 0 52px rgba(246, 211, 101, 0.26);
+            }
+        }
+
+        /* Animazione ingresso viste */
+        .view-enter {
+            animation: viewFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes viewFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px) scale(0.98);
+                filter: blur(4px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        /* Modalità Cinema */
+        body.cinema-mode #snow-canvas,
+        body.cinema-mode .ambient-orb {
+            opacity: 0.1;
+        }
+
+        body.cinema-mode .glass-panel {
+            background: rgba(4, 8, 16, 0.94);
+            border-color: rgba(246, 211, 101, 0.15);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-300 selection:text-slate-900">
+
+    <!-- Luci ambientali fluttuanti sullo sfondo -->
+    <div class="ambient-orb orb-1 w-96 h-96 bg-red-900/45 -top-20 -left-20"></div>
+    <div class="ambient-orb orb-2 w-[32rem] h-[32rem] bg-amber-500/25 top-1/3 -right-24"></div>
+    <div class="ambient-orb orb-3 w-96 h-96 bg-emerald-800/35 -bottom-24 left-1/4"></div>
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- Contenitore Principale -->
+    <div id="app-container" class="relative z-10 min-h-screen px-4 py-6 md:px-8 md:py-10 flex flex-col items-center justify-between max-w-6xl mx-auto">
+
+        <!-- Barra di navigazione superiore -->
+        <header class="w-full flex items-center justify-between mb-6 min-h-[44px]">
+            <button id="back-button" onclick="showView('main')"
+                class="hidden group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full text-sm font-semibold text-amber-200 bg-white/10 hover:bg-amber-300 hover:text-slate-950 border border-amber-300/30 backdrop-blur-md transition-all duration-300 shadow-lg cursor-pointer">
+                <svg class="w-4 h-4 transition-transform duration-300 group-hover:-translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                </svg>
+                Torna alla Linea del Tempo
+            </button>
+
+            <button id="cinema-toggle" onclick="toggleCinemaMode()"
+                class="hidden ml-auto inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider text-slate-200 bg-white/5 hover:bg-white/15 border border-white/15 backdrop-blur-md transition-all duration-300 cursor-pointer">
+                <span id="cinema-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+                <span id="cinema-label">Modalità Cinema</span>
+            </button>
+        </header>
+
+        <!-- Area principale dinamica -->
+        <main id="view-area" class="w-full flex-grow flex items-center justify-center my-auto">
+
+            <!-- 1. VISTA PRINCIPALE: LINEA DEL TEMPO -->
+            <section id="main-view" class="w-full glass-panel p-6 sm:p-10 md:p-14 text-center view-enter">
+                <div class="float-gentle inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/10 border border-amber-300/30 text-amber-200 text-xs font-semibold uppercase tracking-[0.2em] mb-4">
+                    <span class="animate-spin" style="animation-duration: 9s;">✦</span>
+                    Collezione dei Ricordi
+                    <span class="animate-spin" style="animation-duration: 9s;">✦</span>
+                </div>
+
+                <h1 class="font-script gold-shimmer-text text-6xl sm:text-7xl md:text-8xl drop-shadow-[0_4px_24px_rgba(246,211,101,0.35)] mb-3 py-1">
+                    Christmas Rewind
+                </h1>
+
+                <p class="text-slate-300 text-base sm:text-lg md:text-xl font-light max-w-2xl mx-auto mb-12 md:mb-14">
+                    Un percorso luminoso attraverso i nostri Natali. Tocca un pallino sulla linea del tempo per rivivere ogni capitolo.
+                </p>
+
+                <!-- LINEA DEL TEMPO CON PALLINI ANIMATI (2023 - 2024 - 2025 - 2026) -->
+                <div class="relative w-full py-2">
+                    <!-- Linea luminosa orizzontale (Desktop) -->
+                    <div class="hidden md:block timeline-line-desktop"></div>
+                    <!-- Linea luminosa verticale (Mobile) -->
+                    <div class="md:hidden timeline-line-mobile"></div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-5 relative z-10">
+
+                        <!-- PALLINO & CARD 2023 -->
+                        <button onclick="showView('2023')" style="--delay: 0.12s;" class="stagger-item timeline-item group flex md:flex-col items-center text-left md:text-center gap-4 md:gap-0 cursor-pointer focus:outline-none">
+                            <div class="timeline-dot shrink-0" title="Natale 2023">
+                                <span class="timeline-dot-core"></span>
+                            </div>
+                            <div class="hidden md:block dot-stem"></div>
+                            <div class="year-card tilt-card w-full rounded-2xl p-5 flex flex-col justify-between">
+                                <div class="flex items-center justify-between md:justify-center gap-2 mb-2">
+                                    <span class="text-[11px] font-bold uppercase tracking-widest text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-0.5 rounded-full">
+                                        Capitolo I
+                                    </span>
+                                </div>
+                                <div class="font-editorial text-3xl lg:text-4xl font-extrabold text-white tracking-tight">2023</div>
+                                <h3 class="text-amber-300 font-semibold text-sm mt-1">Magia Sotto l'Albero</h3>
+                                <p class="text-slate-400 text-xs font-light mt-1.5 line-clamp-2">I primi ricordi indimenticabili insieme.</p>
+                                <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between md:justify-center gap-1.5">
+                                    <span class="play-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold text-amber-200 bg-white/5 border border-white/15 transition-all duration-300">
+                                        <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                        Guarda Video
+                                    </span>
+                                </div>
+                            </div>
+                        </button>
+
+                        <!-- PALLINO & CARD 2024 -->
+                        <button onclick="showView('2024')" style="--delay: 0.24s;" class="stagger-item timeline-item group flex md:flex-col items-center text-left md:text-center gap-4 md:gap-0 cursor-pointer focus:outline-none">
+                            <div class="timeline-dot shrink-0" title="Natale 2024">
+                                <span class="timeline-dot-core"></span>
+                            </div>
+                            <div class="hidden md:block dot-stem"></div>
+                            <div class="year-card tilt-card w-full rounded-2xl p-5 flex flex-col justify-between">
+                                <div class="flex items-center justify-between md:justify-center gap-2 mb-2">
+                                    <span class="text-[11px] font-bold uppercase tracking-widest text-rose-300 bg-rose-500/15 border border-rose-400/30 px-2.5 py-0.5 rounded-full">
+                                        Capitolo II
+                                    </span>
+                                </div>
+                                <div class="font-editorial text-3xl lg:text-4xl font-extrabold text-white tracking-tight">2024</div>
+                                <h3 class="text-amber-300 font-semibold text-sm mt-1">Le Nuove Tradizioni</h3>
+                                <p class="text-slate-400 text-xs font-light mt-1.5 line-clamp-2">Risate, calore e gioia condivisa.</p>
+                                <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between md:justify-center gap-1.5">
+                                    <span class="play-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold text-amber-200 bg-white/5 border border-white/15 transition-all duration-300">
+                                        <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                        Guarda Video
+                                    </span>
+                                </div>
+                            </div>
+                        </button>
+
+                        <!-- PALLINO & CARD 2025 -->
+                        <button onclick="showView('2025')" style="--delay: 0.36s;" class="stagger-item timeline-item group flex md:flex-col items-center text-left md:text-center gap-4 md:gap-0 cursor-pointer focus:outline-none">
+                            <div class="timeline-dot shrink-0" title="Natale 2025">
+                                <span class="timeline-dot-core"></span>
+                            </div>
+                            <div class="hidden md:block dot-stem"></div>
+                            <div class="year-card tilt-card w-full rounded-2xl p-5 flex flex-col justify-between">
+                                <div class="flex items-center justify-between md:justify-center gap-2 mb-2">
+                                    <span class="text-[11px] font-bold uppercase tracking-widest text-sky-300 bg-sky-500/15 border border-sky-400/30 px-2.5 py-0.5 rounded-full">
+                                        Capitolo III
+                                    </span>
+                                </div>
+                                <div class="font-editorial text-3xl lg:text-4xl font-extrabold text-white tracking-tight">2025</div>
+                                <h3 class="text-amber-300 font-semibold text-sm mt-1">Momenti Scintillanti</h3>
+                                <p class="text-slate-400 text-xs font-light mt-1.5 line-clamp-2">Un altro anno speciale da custodire.</p>
+                                <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between md:justify-center gap-1.5">
+                                    <span class="play-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold text-amber-200 bg-white/5 border border-white/15 transition-all duration-300">
+                                        <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                        Guarda Video
+                                    </span>
+                                </div>
+                            </div>
+                        </button>
+
+                        <!-- PALLINO & CARD 2026 -->
+                        <button onclick="showView('2026')" style="--delay: 0.48s;" class="stagger-item timeline-item group flex md:flex-col items-center text-left md:text-center gap-4 md:gap-0 cursor-pointer focus:outline-none">
+                            <div class="timeline-dot timeline-dot-2026 shrink-0" title="Natale 2026">
+                                <span class="timeline-dot-core"></span>
+                            </div>
+                            <div class="hidden md:block dot-stem"></div>
+                            <div class="year-card tilt-card w-full rounded-2xl p-5 flex flex-col justify-between border-amber-300/35">
+                                <div class="flex items-center justify-between md:justify-center gap-2 mb-2">
+                                    <span class="text-[11px] font-bold uppercase tracking-widest text-amber-200 bg-amber-500/20 border border-amber-300/40 px-2.5 py-0.5 rounded-full">
+                                        ✦ Capitolo IV
+                                    </span>
+                                </div>
+                                <div class="font-editorial text-3xl lg:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-white to-amber-200 tracking-tight">2026</div>
+                                <h3 class="text-amber-300 font-semibold text-sm mt-1">Il Nuovo Capitolo</h3>
+                                <p class="text-slate-300 text-xs font-light mt-1.5 line-clamp-2">Pronti a vivere la magia del Natale 2026.</p>
+                                <div class="mt-4 pt-3 border-t border-amber-300/20 flex items-center justify-between md:justify-center gap-1.5">
+                                    <span class="play-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold text-amber-200 bg-amber-400/10 border border-amber-300/30 transition-all duration-300">
+                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                                        Apri 2026
+                                    </span>
+                                </div>
+                            </div>
+                        </button>
+
+                    </div>
+                </div>
+
+                <!-- Footer card con leggera animazione fluttuante -->
+                <div class="mt-12 inline-flex items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-red-950/80 via-red-900/70 to-red-950/80 border border-amber-300/30 text-amber-100 text-xs sm:text-sm font-medium tracking-wide shadow-lg">
+                    <span class="animate-pulse">✨</span>
+                    <span>Tocca un pallino sulla linea del tempo per aprire il ricordo</span>
+                </div>
+            </section>
+
+            <!-- 2. VISTA DETTAGLIO: ANNO 2023 -->
+            <section id="2023-view" class="hidden w-full glass-panel p-6 sm:p-10 text-center">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-emerald-300">Capitolo I • Ricordi</span>
+                <h2 class="font-editorial text-4xl sm:text-5xl md:text-6xl font-bold text-amber-300 mt-1 mb-3">Natale 2023</h2>
+                <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-8 font-light">
+                    L'anno della crescita e delle nuove aggiunte. I ricordi del 2023 sono stati vivaci e indimenticabili.
+                </p>
+
+                <div id="player-container-2023" class="cinema-frame w-full max-w-4xl mx-auto aspect-video"></div>
+
+                <p class="mt-6 text-xs sm:text-sm text-slate-400">
+                    Premi play per guardare il video direttamente qui • Usa l'icona in basso a destra del player per lo schermo intero.
+                </p>
+            </section>
+
+            <!-- 3. VISTA DETTAGLIO: ANNO 2024 -->
+            <section id="2024-view" class="hidden w-full glass-panel p-6 sm:p-10 text-center">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-rose-300">Capitolo II • Ricordi</span>
+                <h2 class="font-editorial text-4xl sm:text-5xl md:text-6xl font-bold text-amber-300 mt-1 mb-3">Natale 2024</h2>
+                <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-8 font-light">
+                    L'ultima avventura: un Natale ricco di risate e gioia condivisa. Riscopri la magia di quest'anno!
+                </p>
+
+                <div id="player-container-2024" class="cinema-frame w-full max-w-4xl mx-auto aspect-video"></div>
+
+                <p class="mt-6 text-xs sm:text-sm text-slate-400">
+                    Premi play per guardare il video direttamente qui • Usa l'icona in basso a destra del player per lo schermo intero.
+                </p>
+            </section>
+
+            <!-- 4. VISTA DETTAGLIO: ANNO 2025 -->
+            <section id="2025-view" class="hidden w-full glass-panel p-6 sm:p-10 text-center">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-sky-300">Capitolo III • Ricordi</span>
+                <h2 class="font-editorial text-4xl sm:text-5xl md:text-6xl font-bold text-amber-300 mt-1 mb-3">Natale 2025</h2>
+                <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-8 font-light">
+                    Momenti speciali e atmosfera incantata da custodire nel cuore. 🌟
+                </p>
+
+                <div id="player-container-2025" class="cinema-frame w-full max-w-4xl mx-auto aspect-video"></div>
+
+                <p class="mt-6 text-xs sm:text-sm text-slate-400">
+                    Premi play per guardare il video direttamente qui • Usa l'icona in basso a destra del player per lo schermo intero.
+                </p>
+            </section>
+
+            <!-- 3. VISTA DETTAGLIO: ANNO 2024 -->
+            <section id="2024-view" class="hidden w-full glass-panel p-6 sm:p-10 text-center">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-rose-300">Capitolo II • Ricordi</span>
+                <h2 class="font-editorial text-4xl sm:text-5xl md:text-6xl font-bold text-amber-300 mt-1 mb-3">Natale 2024</h2>
+                <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-8 font-light">
+                    L'ultima avventura: un Natale ricco di risate e gioia condivisa. Riscopri la magia di quest'anno!
+                </p>
+
+                <div id="player-container-2024" class="cinema-frame w-full max-w-4xl mx-auto aspect-video"></div>
+                <div id="player-helper-2024" class="w-full max-w-4xl mx-auto mt-4"></div>
+
+                <p class="mt-6 text-xs sm:text-sm text-slate-400">
+                    Premi play per guardare il video direttamente qui • Usa l'icona in basso a destra del player per lo schermo intero.
+                </p>
+            </section>
+
+            <!-- 4. VISTA DETTAGLIO: ANNO 2025 -->
+            <section id="2025-view" class="hidden w-full glass-panel p-6 sm:p-10 text-center">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-sky-300">Capitolo III • Ricordi</span>
+                <h2 class="font-editorial text-4xl sm:text-5xl md:text-6xl font-bold text-amber-300 mt-1 mb-3">Natale 2025</h2>
+                <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-8 font-light">
+                    Momenti speciali e atmosfera incantata da custodire nel cuore. 🌟
+                </p>
+
+                <div id="player-container-2025" class="cinema-frame w-full max-w-4xl mx-auto aspect-video"></div>
+                <div id="player-helper-2025" class="w-full max-w-4xl mx-auto mt-4"></div>
+
+                <p class="mt-6 text-xs sm:text-sm text-slate-400">
+                    Premi play per guardare il video direttamente qui • Usa l'icona in basso a destra del player per lo schermo intero.
+                </p>
+            </section>
+
+            <!-- 5. VISTA DETTAGLIO: ANNO 2026 -->
+            <section id="2026-view" class="hidden w-full glass-panel p-6 sm:p-10 text-center">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-amber-300">✦ Capitolo IV • Work in Progress</span>
+                <h2 class="font-editorial text-4xl sm:text-5xl md:text-6xl font-bold text-amber-300 mt-1 mb-3">Natale 2026</h2>
+                <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-8 font-light">
+                    Un nuovo capitolo della nostra storia sta prendendo forma dietro le quinte: ci stiamo lavorando! ✨
+                </p>
+
+                <div id="player-container-2026" class="cinema-frame w-full max-w-3xl mx-auto aspect-video relative group bg-gradient-to-br from-slate-950 via-amber-950/40 to-slate-900">
+                    <!-- Illustrazione SVG personalizzata: Laboratorio Natalizio "Ci Stiamo Lavorando" -->
+                    <svg viewBox="0 0 800 450" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Laboratorio natalizio con ciak, cinepresa e cartello Lavori in Corso 2026">
+                        <defs>
+                            <linearGradient id="bgWall" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#091526"/>
+                                <stop offset="65%" stop-color="#132946"/>
+                                <stop offset="100%" stop-color="#0b1628"/>
+                            </linearGradient>
+                            <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#040a14"/>
+                                <stop offset="100%" stop-color="#17345c"/>
+                            </linearGradient>
+                            <linearGradient id="deskWood" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#5c341d"/>
+                                <stop offset="100%" stop-color="#2e180c"/>
+                            </linearGradient>
+                            <linearGradient id="goldSign" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#fde68a"/>
+                                <stop offset="50%" stop-color="#f59e0b"/>
+                                <stop offset="100%" stop-color="#d97706"/>
+                            </linearGradient>
+                            <radialGradient id="warmLamp" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#fde047" stop-opacity="0.45"/>
+                                <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+
+                        <!-- Parete laboratorio -->
+                        <rect width="800" height="450" fill="url(#bgWall)"/>
+
+                        <!-- Finestra invernale sullo sfondo -->
+                        <g transform="translate(510, 48)">
+                            <rect x="0" y="0" width="210" height="230" rx="105" fill="url(#nightSky)" stroke="#334155" stroke-width="8"/>
+                            <!-- Luna e stelle -->
+                            <circle cx="150" cy="65" r="18" fill="#fef08a" opacity="0.9"/>
+                            <circle cx="157" cy="60" r="15" fill="#0c1d36"/>
+                            <circle cx="65" cy="70" r="2" fill="#fff"/>
+                            <circle cx="95" cy="45" r="1.5" fill="#fde68a"/>
+                            <circle cx="120" cy="95" r="2" fill="#fff"/>
+                            <!-- Colline innevate -->
+                            <path d="M4 185 Q70 155 135 182 T206 178 L206 226 L4 226 Z" fill="#cbd5e1"/>
+                            <path d="M4 198 Q95 175 206 202 L206 226 L4 226 Z" fill="#f8fafc"/>
+                            <!-- Fiocchi nella finestra -->
+                            <circle cx="55" cy="120" r="3" fill="#fff" opacity="0.8"/>
+                            <circle cx="135" cy="135" r="2.5" fill="#fff" opacity="0.7"/>
+                            <circle cx="90" cy="150" r="3" fill="#fff" opacity="0.85"/>
+                            <!-- Montanti finestra -->
+                            <line x1="105" y1="0" x2="105" y2="230" stroke="#334155" stroke-width="6"/>
+                            <line x1="0" y1="130" x2="210" y2="130" stroke="#334155" stroke-width="6"/>
+                        </g>
+
+                        <!-- Albero di Natale a sinistra -->
+                        <g transform="translate(55, 65)">
+                            <rect x="64" y="255" width="22" height="40" rx="3" fill="#451a03"/>
+                            <polygon points="75,20 20,115 130,115" fill="#14532d"/>
+                            <polygon points="75,75 10,185 140,185" fill="#166534"/>
+                            <polygon points="75,135 0,260 150,260" fill="#15803d"/>
+                            <!-- Stella sulla punta -->
+                            <polygon points="75,2 80,14 93,14 82,22 86,34 75,26 64,34 68,22 57,14 70,14" fill="#fde047"/>
+                            <!-- Palline luminose -->
+                            <circle cx="60" cy="95" r="6" fill="#ef4444"/>
+                            <circle cx="92" cy="105" r="5" fill="#facc15"/>
+                            <circle cx="48" cy="160" r="6" fill="#38bdf8"/>
+                            <circle cx="98" cy="165" r="6" fill="#ef4444"/>
+                            <circle cx="72" cy="142" r="5" fill="#fde047"/>
+                            <circle cx="38" cy="230" r="7" fill="#facc15"/>
+                            <circle cx="80" cy="222" r="6" fill="#ef4444"/>
+                            <circle cx="115" cy="235" r="6" fill="#38bdf8"/>
+                        </g>
+
+                        <!-- Alone luce calda sul tavolo -->
+                        <ellipse cx="400" cy="310" rx="280" ry="120" fill="url(#warmLamp)"/>
+
+                        <!-- Cartello appeso "LAVORI IN CORSO • 2026" -->
+                        <g transform="translate(235, 34)">
+                            <!-- Corde -->
+                            <line x1="55" y1="-34" x2="55" y2="18" stroke="#d97706" stroke-width="3"/>
+                            <line x1="275" y1="-34" x2="275" y2="18" stroke="#d97706" stroke-width="3"/>
+                            <!-- Striscia diagonale cantiere natalizio -->
+                            <rect x="0" y="14" width="330" height="84" rx="16" fill="#1e1b18" stroke="url(#goldSign)" stroke-width="3.5"/>
+                            <rect x="8" y="22" width="314" height="68" rx="11" fill="none" stroke="#f59e0b" stroke-width="1" stroke-dasharray="6 4" opacity="0.7"/>
+                            <!-- Ingranaggi dorati ai lati -->
+                            <g transform="translate(36, 56)" fill="#fbbf24">
+                                <circle cx="0" cy="0" r="10"/>
+                                <circle cx="0" cy="0" r="4" fill="#1e1b18"/>
+                                <rect x="-2" y="-14" width="4" height="28" rx="1"/>
+                                <rect x="-14" y="-2" width="28" height="4" rx="1"/>
+                            </g>
+                            <g transform="translate(294, 56)" fill="#fbbf24">
+                                <circle cx="0" cy="0" r="10"/>
+                                <circle cx="0" cy="0" r="4" fill="#1e1b18"/>
+                                <rect x="-2" y="-14" width="4" height="28" rx="1"/>
+                                <rect x="-14" y="-2" width="28" height="4" rx="1"/>
+                            </g>
+                            <text x="165" y="49" text-anchor="middle" fill="#fde68a" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800" letter-spacing="3">
+                                LAVORI IN CORSO
+                            </text>
+                            <text x="165" y="75" text-anchor="middle" fill="#ffffff" font-family="Playfair Display, serif" font-size="22" font-weight="700">
+                                Ci stiamo lavorando • 2026
+                            </text>
+                        </g>
+
+                        <!-- Scrivania di montaggio video -->
+                        <rect x="0" y="345" width="800" height="105" fill="url(#deskWood)"/>
+                        <rect x="0" y="345" width="800" height="8" fill="#7c4728"/>
+
+                        <!-- Monitor di editing video al centro -->
+                        <g transform="translate(295, 195)">
+                            <!-- Base monitor -->
+                            <rect x="92" y="130" width="36" height="22" fill="#475569"/>
+                            <rect x="68" y="148" width="84" height="7" rx="3" fill="#64748b"/>
+                            <!-- Schermo -->
+                            <rect x="0" y="0" width="220" height="134" rx="12" fill="#0f172a" stroke="#94a3b8" stroke-width="4"/>
+                            <rect x="10" y="10" width="200" height="114" rx="6" fill="#060d18"/>
+                            <!-- Anteprima video nello schermo -->
+                            <polygon points="110,24 88,64 132,64" fill="#16a34a"/>
+                            <circle cx="110" cy="20" r="4" fill="#facc15"/>
+                            <!-- Barra timeline editing -->
+                            <rect x="20" y="78" width="180" height="12" rx="3" fill="#1e293b"/>
+                            <rect x="22" y="80" width="115" height="8" rx="2" fill="#f59e0b"/>
+                            <rect x="20" y="95" width="180" height="10" rx="3" fill="#1e293b"/>
+                            <rect x="22" y="97" width="85" height="6" rx="2" fill="#ef4444"/>
+                            <!-- Indicatore REC lampeggiante -->
+                            <circle cx="28" cy="24" r="4.5" fill="#ef4444">
+                                <animate attributeName="opacity" values="1;0.2;1" dur="1.4s" repeatCount="indefinite"/>
+                            </circle>
+                            <text x="38" y="28" fill="#f8fafc" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">EDIT 2026</text>
+                        </g>
+
+                        <!-- Ciak cinematografico a sinistra del monitor -->
+                        <g transform="translate(165, 268) rotate(-8)">
+                            <rect x="0" y="18" width="102" height="68" rx="6" fill="#1e293b" stroke="#cbd5e1" stroke-width="2"/>
+                            <!-- Parte superiore del ciak -->
+                            <g transform="rotate(-14, 0, 18)">
+                                <rect x="0" y="0" width="102" height="16" rx="3" fill="#f8fafc"/>
+                                <polygon points="12,0 26,0 18,16 4,16" fill="#0f172a"/>
+                                <polygon points="42,0 56,0 48,16 34,16" fill="#0f172a"/>
+                                <polygon points="72,0 86,0 78,16 64,16" fill="#0f172a"/>
+                            </g>
+                            <text x="51" y="44" text-anchor="middle" fill="#fde047" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="800">NATALE 2026</text>
+                            <text x="51" y="60" text-anchor="middle" fill="#cbd5e1" font-family="Plus Jakarta Sans, sans-serif" font-size="9">IN PRODUZIONE</text>
+                            <line x1="12" y1="70" x2="90" y2="70" stroke="#475569" stroke-width="1.5"/>
+                        </g>
+
+                        <!-- Tazza fumante + bastoncino di zucchero a destra -->
+                        <g transform="translate(555, 292)">
+                            <!-- Vapore animato -->
+                            <path d="M18 -6 Q12 -18 20 -28" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round" opacity="0.6">
+                                <animate attributeName="opacity" values="0.2;0.7;0.2" dur="2.6s" repeatCount="indefinite"/>
+                            </path>
+                            <path d="M32 -8 Q38 -20 30 -32" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round" opacity="0.5">
+                                <animate attributeName="opacity" values="0.6;0.15;0.6" dur="2.6s" repeatCount="indefinite"/>
+                            </path>
+                            <!-- Tazza rossa natalizia -->
+                            <path d="M44 14 H54 A8 8 0 0 1 54 34 H44" fill="none" stroke="#dc2626" stroke-width="5"/>
+                            <rect x="4" y="6" width="42" height="46" rx="8" fill="#dc2626"/>
+                            <circle cx="25" cy="29" r="7" fill="#fef08a" opacity="0.9"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <p class="mt-6 text-sm text-slate-300">
+                    Stiamo preparando i contenuti del Natale 2026: torna presto per vedere il risultato finale!
+                </p>
+            </section>
+
+        </main>
+
+        <!-- Footer discreto -->
+        <footer class="w-full text-center mt-8 text-xs text-slate-400">
+            Christmas Rewind • 2023 — 2026 • Realizzato da <span class="text-amber-300/90 font-semibold">Nicola Lombardi 5BI</span>
+        </footer>
+    </div>
+
+    <!-- API ufficiale YouTube IFrame Player -->
+    <script src="https://www.youtube.com/iframe_api" async></script>
+
+    <script>
+        // Configurazione sorgenti video:
+        // Usa il dominio standard youtube.com con controllo errori e supporto file locali.
+        const VIDEO_SOURCES = {
+            '2023': {
+                type: 'youtube',
+                id: 'uFv_0USUM6Y',
+                url: 'https://youtu.be/uFv_0USUM6Y',
+                title: 'Natale 2023'
+            },
+            '2024': {
+                type: 'youtube',
+                id: 'OeJbNHmjVwA',
+                url: 'https://youtu.be/OeJbNHmjVwA',
+                title: 'Natale 2024'
+            },
+            '2025': {
+                type: 'youtube',
+                id: 'SJ1JfGol3HU',
+                url: 'https://youtu.be/SJ1JfGol3HU',
+                title: 'Natale 2025'
+            }
+            // Esempio per attivare il video 2026 in futuro:
+            // '2026': { type: 'youtube', id: 'INSERISCI_ID_VIDEO', url: 'https://youtu.be/INSERISCI_ID_VIDEO', title: 'Natale 2026' }
+        };
+
+        // Riferimenti ai player attivi
+        const activePlayers = {};
+
+        // Riferimento globale per generare scintille al click/tap
+        let triggerSparkleBurst = () => {};
+
+        // Verifica se la pagina è aperta in locale (file://) o in un iframe senza origine
+        function isRestrictedOrigin() {
+            return window.location.protocol === 'file:' || window.origin === 'null' || !window.origin;
+        }
+
+        // Distrugge in sicurezza l'istanza player di un singolo anno
+        function destroyPlayerInstance(year) {
+            if (activePlayers[year] && typeof activePlayers[year].destroy === 'function') {
+                try {
+                    activePlayers[year].destroy();
+                } catch (e) {
+                    // Ignora eventuali errori di pulizia DOM
+                }
+                delete activePlayers[year];
+            }
+        }
+
+        // Monta il player video direttamente nella pagina
+        function mountPlayer(year) {
+            const config = VIDEO_SOURCES[year];
+            const container = document.getElementById(`player-container-${year}`);
+            if (!config || !container) return;
+
+            destroyPlayerInstance(year);
+
+            if (config.type === 'mp4') {
+                container.innerHTML = `
+                    <video class="w-full h-full object-cover" controls playsinline preload="metadata">
+                        <source src="${config.src}" type="video/mp4">
+                        Il tuo browser non supporta la riproduzione video HTML5.
+                    </video>
+                `;
+                return;
+            }
+
+            // Crea il target per il player YouTube
+            const targetId = `yt-target-${year}`;
+            container.innerHTML = `<div id="${targetId}" class="w-full h-full"></div>`;
+
+            const hasValidOrigin = !isRestrictedOrigin();
+
+            if (window.YT && typeof window.YT.Player === 'function') {
+                activePlayers[year] = new YT.Player(targetId, {
+                    videoId: config.id,
+                    host: 'https://www.youtube.com',
+                    playerVars: {
+                        playsinline: 1,
+                        rel: 0,
+                        controls: 1,
+                        origin: hasValidOrigin ? window.location.origin : undefined
+                    },
+                    events: {
+                        onReady: (event) => {
+                            const iframe = event.target.getIframe();
+                            if (iframe) {
+                                iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+                                iframe.classList.add('w-full', 'h-full');
+                            }
+                        }
+                    }
+                });
+            } else {
+                // Fallback diretto iframe standard se l'API YT non è ancora caricata
+                const originParam = hasValidOrigin ? `&origin=${encodeURIComponent(window.location.origin)}` : '';
+                const embedUrl = `https://www.youtube.com/embed/${config.id}?playsinline=1&rel=0&controls=1${originParam}`;
+                container.innerHTML = `
+                    <iframe
+                        class="w-full h-full"
+                        src="${embedUrl}"
+                        title="${config.title}"
+                        frameborder="0"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
+                `;
+            }
+        }
+
+        // Ferma e rimuove i player attivi quando si torna indietro
+        function unmountAllPlayers() {
+            Object.keys(VIDEO_SOURCES).forEach(year => {
+                destroyPlayerInstance(year);
+                const container = document.getElementById(`player-container-${year}`);
+                if (container) container.innerHTML = '';
+            });
+        }
+
+        // Riavvia le animazioni a cascata della home quando si torna indietro
+        function replayTimelineStagger() {
+            const staggerEls = document.querySelectorAll('#main-view .stagger-item');
+            staggerEls.forEach(el => {
+                el.style.animation = 'none';
+                void el.offsetWidth;
+                el.style.animation = '';
+            });
+        }
+
+        // Cambio vista fluido
+        function showView(viewId) {
+            const views = ['main', '2023', '2024', '2025', '2026'];
+            const backButton = document.getElementById('back-button');
+            const cinemaToggle = document.getElementById('cinema-toggle');
+
+            unmountAllPlayers();
+
+            if (viewId === 'main' && document.body.classList.contains('cinema-mode')) {
+                toggleCinemaMode(false);
+            }
+
+            views.forEach(id => {
+                const section = document.getElementById(`${id}-view`);
+                if (section) {
+                    section.classList.add('hidden');
+                    section.classList.remove('view-enter');
+                }
+            });
+
+            const targetView = document.getElementById(`${viewId}-view`);
+            if (targetView) {
+                targetView.classList.remove('hidden');
+                void targetView.offsetWidth;
+                targetView.classList.add('view-enter');
+
+                if (viewId === 'main') {
+                    backButton.classList.add('hidden');
+                    cinemaToggle.classList.add('hidden');
+                    replayTimelineStagger();
+                } else {
+                    backButton.classList.remove('hidden');
+                    if (VIDEO_SOURCES[viewId]) {
+                        cinemaToggle.classList.remove('hidden');
+                        mountPlayer(viewId);
+                    } else {
+                        cinemaToggle.classList.add('hidden');
+                    }
+                }
+            }
+        }
+
+        // Attiva/Disattiva Modalità Cinema
+        function toggleCinemaMode(forceState) {
+            const isActive = typeof forceState === 'boolean'
+                ? forceState
+                : !document.body.classList.contains('cinema-mode');
+
+            document.body.classList.toggle('cinema-mode', isActive);
+            const label = document.getElementById('cinema-label');
+            const dot = document.getElementById('cinema-dot');
+
+            if (isActive) {
+                label.textContent = 'Riaccendi Luci';
+                dot.classList.replace('bg-amber-400', 'bg-emerald-400');
+            } else {
+                label.textContent = 'Modalità Cinema';
+                dot.classList.replace('bg-emerald-400', 'bg-amber-400');
+            }
+        }
+
+        // Inclinazione 3D delicata sulle card al movimento del mouse (solo su dispositivi desktop)
+        function initCardTilt() {
+            if (window.matchMedia('(pointer: coarse)').matches) return;
+
+            const cards = document.querySelectorAll('.tilt-card');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    const rotateX = (-y * 10).toFixed(2);
+                    const rotateY = (x * 10).toFixed(2);
+                    card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = '';
+                });
+            });
+        }
+
+        // Canvas animato: neve ondeggiante, stelle scintillanti, bokeh dorato e scintille interattive
+        function initCanvasAtmosphere() {
+            const canvas = document.getElementById('snow-canvas');
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+            let tick = 0;
+
+            // Fiocchi di neve con oscillazione naturale
+            const flakeCount = Math.min(85, Math.floor(width / 15));
+            const flakes = Array.from({ length: flakeCount }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 2.4 + 0.8,
+                speedY: Math.random() * 0.65 + 0.25,
+                swayAmp: Math.random() * 0.6 + 0.2,
+                swaySpeed: Math.random() * 0.02 + 0.008,
+                swayOffset: Math.random() * Math.PI * 2,
+                opacity: Math.random() * 0.52 + 0.22
+            }));
+
+            // Stelle scintillanti
+            const stars = Array.from({ length: 30 }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * (height * 0.72),
+                r: Math.random() * 1.5 + 0.6,
+                phase: Math.random() * Math.PI * 2,
+                speed: Math.random() * 0.035 + 0.012
+            }));
+
+            // Particelle bokeh dorate che salgono lentamente
+            const bokehParticles = Array.from({ length: 16 }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: Math.random() * 6 + 3,
+                speedY: -(Math.random() * 0.3 + 0.12),
+                opacity: Math.random() * 0.14 + 0.04,
+                phase: Math.random() * Math.PI * 2
+            }));
+
+            // Scintille al click/tap
+            const sparkles = [];
+
+            triggerSparkleBurst = (x, y) => {
+                const count = 16;
+                for (let i = 0; i < count; i++) {
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+                    const speed = Math.random() * 3.2 + 1.2;
+                    sparkles.push({
+                        x,
+                        y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        size: Math.random() * 2.8 + 1.4,
+                        life: 1,
+                        decay: Math.random() * 0.025 + 0.02,
+                        isGold: Math.random() > 0.25
+                    });
+                }
+            };
+
+            window.addEventListener('pointerdown', (e) => {
+                triggerSparkleBurst(e.clientX, e.clientY);
+            });
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            function drawFourPointStar(cx, cy, radius, color) {
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.beginPath();
+                ctx.moveTo(0, -radius * 1.8);
+                ctx.quadraticCurveTo(0, 0, radius * 1.8, 0);
+                ctx.quadraticCurveTo(0, 0, 0, radius * 1.8);
+                ctx.quadraticCurveTo(0, 0, -radius * 1.8, 0);
+                ctx.quadraticCurveTo(0, 0, 0, -radius * 1.8);
+                ctx.fillStyle = color;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function animate() {
+                tick += 1;
+                ctx.clearRect(0, 0, width, height);
+
+                // 1. Bokeh dorato fluttuante
+                for (const b of bokehParticles) {
+                    b.y += b.speedY;
+                    b.x += Math.sin(tick * 0.01 + b.phase) * 0.25;
+                    if (b.y < -15) {
+                        b.y = height + 15;
+                        b.x = Math.random() * width;
+                    }
+                    ctx.beginPath();
+                    ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(251, 191, 36, ${b.opacity})`;
+                    ctx.fill();
+                }
+
+                // 2. Stelle dorate scintillanti
+                for (const s of stars) {
+                    s.phase += s.speed;
+                    const alpha = 0.2 + ((Math.sin(s.phase) + 1) / 2) * 0.65;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(253, 230, 138, ${alpha})`;
+                    ctx.fill();
+                }
+
+                // 3. Fiocchi di neve ondeggianti
+                for (const f of flakes) {
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 250, 240, ${f.opacity})`;
+                    ctx.fill();
+
+                    f.y += f.speedY;
+                    f.x += Math.sin(tick * f.swaySpeed + f.swayOffset) * f.swayAmp;
+
+                    if (f.y > height) {
+                        f.y = -5;
+                        f.x = Math.random() * width;
+                    }
+                    if (f.x > width) f.x = 0;
+                    if (f.x < 0) f.x = width;
+                }
+
+                // 4. Scintille interattive al click/tap
+                for (let i = sparkles.length - 1; i >= 0; i--) {
+                    const sp = sparkles[i];
+                    sp.x += sp.vx;
+                    sp.y += sp.vy;
+                    sp.vy += 0.04; // Leggera gravità
+                    sp.vx *= 0.97;
+                    sp.life -= sp.decay;
+
+                    if (sp.life <= 0) {
+                        sparkles.splice(i, 1);
+                        continue;
+                    }
+
+                    const color = sp.isGold
+                        ? `rgba(253, 224, 71, ${sp.life})`
+                        : `rgba(255, 255, 255, ${sp.life})`;
+                    drawFourPointStar(sp.x, sp.y, sp.size * sp.life, color);
+                }
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initCanvasAtmosphere();
+            initCardTilt();
+            showView('main');
+        });
+    </script>
+</body>
+</html>
