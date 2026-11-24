@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NonSeiSola - ISISS MATESE</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://lh7-us.googleusercontent.com/slidesz/AGV_vUdR1ztLGBQVAC5jffCwT0f8rklq_Oe1vKtOyJxyYRCSzSAB-tl66FcF6tOjyGfR78b-Wy5H8DCH6QJ4MqFUSW9z4ozKj8g-Lc49JN5AgGPvM0by4ZJJxukrQU3Jh3_X1MnLK2DbV9Xan9NFMzJ-UR9RsjiH3bHu=s2048?key=4ZJENVP1dKnMhNXSjX0yOw">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -85,11 +87,11 @@
     <!-- Main Navigation Header -->
     <header class="bg-white/90 backdrop-blur-md border-b border-rose-100 shadow-sm sticky top-9 z-40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
+            <div class="flex justify-between items-center h-24">
                 <!-- Logo and Title -->
-                <a href="#home" class="flex items-center space-x-3 group">
-                    <img src="image_2cf2fd.png" alt="Logo ISISS Matese" class="h-12 w-auto drop-shadow-sm group-hover:scale-105 transition-transform duration-300">
-                    <h1 class="text-xl sm:text-2xl font-black text-rose-600 tracking-tight">
+                <a href="#home" class="flex items-center space-x-4 group">
+                    <img src="https://lh7-us.googleusercontent.com/slidesz/AGV_vUdR1ztLGBQVAC5jffCwT0f8rklq_Oe1vKtOyJxyYRCSzSAB-tl66FcF6tOjyGfR78b-Wy5H8DCH6QJ4MqFUSW9z4ozKj8g-Lc49JN5AgGPvM0by4ZJJxukrQU3Jh3_X1MnLK2DbV9Xan9NFMzJ-UR9RsjiH3bHu=s2048?key=4ZJENVP1dKnMhNXSjX0yOw" alt="Logo ISISS Matese" class="h-16 sm:h-20 w-auto object-contain drop-shadow-sm group-hover:scale-105 transition-transform duration-300">
+                    <h1 class="text-2xl sm:text-3xl font-black text-rose-600 tracking-tight">
                         NonSeiSola
                     </h1>
                 </a>
@@ -350,15 +352,43 @@
     <section id="testimonianze" class="py-20 px-4 sm:px-6 lg:px-8 bg-stone-100 border-t border-stone-200">
         <div class="max-w-7xl mx-auto">
             <!-- Voci di coraggio -->
-            <div class="bg-gradient-to-r from-rose-600 to-rose-800 text-white rounded-3xl p-8 sm:p-12 mb-16 shadow-lg">
+            <div class="bg-gradient-to-r from-rose-600 to-rose-800 text-white rounded-3xl p-8 sm:p-12 mb-12 shadow-lg">
                 <div class="max-w-3xl">
                     <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">Voci di coraggio</h2>
                     <p class="text-rose-100 text-base sm:text-lg mb-6 leading-relaxed">
                         Leggi le storie di donne che hanno trovato la forza di spezzare il silenzio e riprendere in mano la propria vita. La loro esperienza può fare la differenza per capire che uscire dalla violenza è possibile.
                     </p>
-                    <button class="bg-white text-rose-700 font-bold py-3 px-6 rounded-xl hover:bg-stone-50 transition">
-                        Leggi le testimonianze complete
-                    </button>
+                </div>
+            </div>
+
+            <!-- Testimonianze Reali Griglia -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <!-- Testimonianza 1 -->
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-stone-200 relative card-hover">
+                    <div class="text-rose-500 text-4xl absolute -top-4 -left-2 opacity-50"><i class="fas fa-quote-left"></i></div>
+                    <h4 class="font-bold text-stone-900 text-lg mb-2 z-10 relative">La rinascita di Anna</h4>
+                    <p class="text-stone-600 text-sm leading-relaxed mb-4 relative z-10">
+                        "Per anni ho creduto che la gelosia fosse amore. Mi aveva isolata da tutti, famiglia e amici. Quando ho trovato il coraggio di chiamare il 1522, ho scoperto che non ero sola. Oggi lavoro, ho ripreso in mano la mia vita e sorrido di nuovo."
+                    </p>
+                    <span class="text-xs font-bold text-rose-600 uppercase tracking-wider">Anna, 34 anni</span>
+                </div>
+                <!-- Testimonianza 2 -->
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-stone-200 relative card-hover">
+                    <div class="text-rose-500 text-4xl absolute -top-4 -left-2 opacity-50"><i class="fas fa-quote-left"></i></div>
+                    <h4 class="font-bold text-stone-900 text-lg mb-2 z-10 relative">La forza di Elena</h4>
+                    <p class="text-stone-600 text-sm leading-relaxed mb-4 relative z-10">
+                        "La violenza non era fisica, ma le parole ferivano più degli schiaffi. Ero convinta di non valere nulla. Il centro antiviolenza mi ha aiutato a ricostruire la mia autostima. Ora so che merito rispetto e serenità."
+                    </p>
+                    <span class="text-xs font-bold text-rose-600 uppercase tracking-wider">Elena, 42 anni</span>
+                </div>
+                <!-- Testimonianza 3 -->
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-stone-200 relative card-hover">
+                    <div class="text-rose-500 text-4xl absolute -top-4 -left-2 opacity-50"><i class="fas fa-quote-left"></i></div>
+                    <h4 class="font-bold text-stone-900 text-lg mb-2 z-10 relative">Il coraggio di Giulia</h4>
+                    <p class="text-stone-600 text-sm leading-relaxed mb-4 relative z-10">
+                        "Avevo paura per i miei figli. È stato per loro che ho deciso di dire basta. Il percorso è stato lungo e in salita, ma guardare i miei bambini crescere in un ambiente sereno mi ripaga di tutto."
+                    </p>
+                    <span class="text-xs font-bold text-rose-600 uppercase tracking-wider">Giulia, 29 anni</span>
                 </div>
             </div>
 
@@ -472,7 +502,7 @@
             <div>
                 <h4 class="text-white font-bold text-lg mb-4">Chi siamo</h4>
                 <p class="text-sm leading-relaxed text-stone-400">
-                    Questo sito è stato realizzato da <strong class="text-rose-500">LOMBARDI NICOLA</strong> della classe <strong class="text-stone-300">5bi di informatica (a.s. 2026/27)</strong> dell'ITI G. Caso di Piedimonte Matese, perché crediamo nell'importanza della diffusione del valore del rispetto nei rapporti tra donne e uomini.
+                    Questo sito è stato realizzato da <strong class="text-rose-500">LOMBARDI NICOLA della classse 5bi di informatica anno 2026/27</strong>, perché crediamo nell'importanza della diffusione del valore del rispetto nei rapporti tra donne e uomini.
                 </p>
             </div>
             
@@ -503,8 +533,8 @@
             </div>
         </div>
         
-        <div class="max-w-7xl mx-auto pt-8 border-t border-stone-800 text-center text-xs text-stone-600">
-            &copy; 2026/27 LOMBARDI NICOLA - ITI G. Caso, Piedimonte Matese. Tutti i diritti riservati.
+        <div class="max-w-7xl mx-auto pt-8 border-t border-stone-800 text-center text-xs text-stone-600"> 
+            Designed by LOMBARDI NICOLA della classe 5bi di informatica anno 2026/27. Tutti i diritti riservati.
         </div>
     </footer>
 
