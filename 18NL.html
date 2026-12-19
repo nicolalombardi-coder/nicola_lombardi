@@ -247,6 +247,46 @@
                 left: 3.5rem;
             }
         }
+
+        /* Scritta glitterata */
+        .glitter-text {
+            background: linear-gradient(110deg, #ffffff 0%, #9ca3af 18%, #ffffff 36%, #d4d4d8 52%, #ffffff 68%, #6b7280 84%, #ffffff 100%);
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineText 3s linear infinite;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.45));
+        }
+        .glitter-dot {
+            position: absolute;
+            width: 10px; height: 10px;
+            background: #fff;
+            clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+            filter: drop-shadow(0 0 4px #fff);
+            animation: glitterPop 2.2s infinite ease-in-out;
+            opacity: 0;
+            pointer-events: none;
+        }
+        @keyframes glitterPop {
+            0%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.1) rotate(45deg); }
+        }
+
+        /* Cristalli RSVP */
+        .gem-btn.gem-lit { background: rgba(255,255,255,0.14); box-shadow: 0 0 22px rgba(255,255,255,0.35); }
+        .gem-btn.gem-lit .gem-svg {
+            color: #ffffff;
+            filter: drop-shadow(0 0 10px #ffffff);
+            animation: twinkle 1.8s infinite ease-in-out;
+        }
+
+        /* Pulsante musica */
+        #music-btn.playing { box-shadow: 0 0 0 0 rgba(255,255,255,0.5); animation: musicPulse 1.8s infinite; }
+        @keyframes musicPulse {
+            0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.45); }
+            100% { box-shadow: 0 0 0 14px rgba(255,255,255,0); }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between relative selection:bg-gray-700 selection:text-white">
@@ -496,7 +536,7 @@
                             <i class="fa-regular fa-clock"></i>
                         </div>
                         <h3 class="font-luxury text-lg text-white mb-1">Orario</h3>
-                        <p class="text-sm text-gray-300 font-medium">Dalle ore 21:00</p>
+                        <p class="text-sm text-gray-300 font-medium">Dalle ore 20:00</p>
                         <p class="text-xs text-gray-400 mt-1">Aperitivo, Cena & DJ Set</p>
                     </div>
 
@@ -538,24 +578,24 @@
         <section id="page-dresscode" class="page-section flex-col items-center max-w-3xl w-full text-center">
             <div class="crystal-card rounded-3xl p-7 sm:p-12 w-full">
                 <span class="text-xs uppercase tracking-[0.3em] text-gray-400">Stile & Atmosfera</span>
-                <h2 class="text-3xl sm:text-4xl font-luxury text-metallic font-bold mt-2 mb-4">Dress Code: Noir & Silver</h2>
+                <h2 class="text-3xl sm:text-4xl font-luxury text-metallic font-bold mt-2 mb-4">Dress Code: Nero & Argento</h2>
                 <p class="text-sm text-gray-300 max-w-lg mx-auto mb-8 font-light leading-relaxed">
-                    L'eleganza è la protagonista. Scegli il tuo outfit migliore sui toni del <strong class="text-white">nero assoluto</strong>, <strong class="text-gray-200">grigio argento</strong> o <strong class="text-white">cristallo</strong>, con un dettaglio luminoso.
+                    L'eleganza è la protagonista. Scegli il tuo outfit migliore sui toni del <strong class="text-white">nero</strong>, dell'<strong class="text-gray-200">argento</strong> e del <strong class="text-white">grigio</strong>.
                 </p>
 
                 <!-- Interactive Palette Swatches -->
                 <div class="grid grid-cols-3 gap-4 max-w-md mx-auto mb-8">
-                    <div onclick="selectColorVibe('Total Black', 'Misterioso, iconico, intramontabile.')" class="cursor-pointer group p-4 rounded-2xl bg-black border border-white/20 hover:border-white transition flex flex-col items-center">
+                    <div onclick="selectColorVibe('Nero', 'Misterioso, iconico, intramontabile.')" class="cursor-pointer group p-4 rounded-2xl bg-black border border-white/20 hover:border-white transition flex flex-col items-center">
                         <div class="w-12 h-12 rounded-full bg-[#09090b] border-2 border-gray-600 shadow-lg mb-2 group-hover:scale-110 transition"></div>
-                        <span class="text-xs font-medium text-white">Total Black</span>
+                        <span class="text-xs font-medium text-white">Nero</span>
                     </div>
-                    <div onclick="selectColorVibe('Grigio Argento', 'Brillante, metallico, ultra raffinato.')" class="cursor-pointer group p-4 rounded-2xl bg-zinc-900 border border-white/20 hover:border-white transition flex flex-col items-center">
+                    <div onclick="selectColorVibe('Argento', 'Brillante, metallico, ultra raffinato.')" class="cursor-pointer group p-4 rounded-2xl bg-zinc-900 border border-white/20 hover:border-white transition flex flex-col items-center">
                         <div class="w-12 h-12 rounded-full bg-gradient-to-br from-white via-gray-300 to-zinc-500 border-2 border-white/80 shadow-[0_0_12px_rgba(255,255,255,0.45)] mb-2 group-hover:scale-110 transition"></div>
-                        <span class="text-xs font-medium text-gray-100">Grigio Argento</span>
+                        <span class="text-xs font-medium text-gray-100">Argento</span>
                     </div>
-                    <div onclick="selectColorVibe('Swarovski Crystal', 'Dettagli gioiello che catturano ogni luce.')" class="cursor-pointer group p-4 rounded-2xl bg-zinc-800 border border-white/20 hover:border-white transition flex flex-col items-center">
-                        <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-gray-400 via-white to-gray-300 border-2 border-white shadow-[0_0_15px_rgba(255,255,255,0.6)] mb-2 group-hover:scale-110 transition"></div>
-                        <span class="text-xs font-medium text-white">Dettagli Luce</span>
+                    <div onclick="selectColorVibe('Grigio', 'Sobrio, moderno, elegante in ogni sfumatura.')" class="cursor-pointer group p-4 rounded-2xl bg-zinc-800 border border-white/20 hover:border-white transition flex flex-col items-center">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gray-400 via-gray-500 to-gray-700 border-2 border-gray-300 shadow-[0_0_12px_rgba(156,163,175,0.5)] mb-2 group-hover:scale-110 transition"></div>
+                        <span class="text-xs font-medium text-white">Grigio</span>
                     </div>
                 </div>
 
@@ -564,32 +604,12 @@
                     Tocca una tonalità qui sopra per scoprire l'ispirazione di stile!
                 </div>
 
-                <!-- Interactive Swarovski Polishing / Sparkle Pad -->
-                <div class="p-5 rounded-2xl bg-black/60 border border-white/15 mb-8">
-                    <p class="text-xs uppercase tracking-widest text-gray-400 mb-3">Tocca i cristalli Swarovski per farli brillare</p>
-                    <div class="flex justify-center space-x-6 py-2" id="interactive-gems-row">
-                        <button onclick="polishGem(this)" class="p-3 rounded-full bg-white/5 hover:bg-white/15 transition transform active:scale-90">
-                            <svg class="w-9 h-9 text-gray-200 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                <polygon points="12 2 22 9 12 22 2 9 12 2" fill="rgba(255,255,255,0.2)"/>
-                                <polyline points="2 9 22 9"/>
-                                <polyline points="12 2 7 9 12 22 17 9 12 2"/>
-                            </svg>
-                        </button>
-                        <button onclick="polishGem(this)" class="p-3 rounded-full bg-white/5 hover:bg-white/15 transition transform active:scale-90">
-                            <svg class="w-9 h-9 text-gray-200 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                <polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="rgba(255,255,255,0.2)"/>
-                                <line x1="2" y1="9" x2="22" y2="9"/>
-                                <polyline points="12 21 8 9 12 3 16 9 12 21"/>
-                            </svg>
-                        </button>
-                        <button onclick="polishGem(this)" class="p-3 rounded-full bg-white/5 hover:bg-white/15 transition transform active:scale-90">
-                            <svg class="w-9 h-9 text-gray-200 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                <polygon points="12 2 22 9 12 22 2 9 12 2" fill="rgba(255,255,255,0.2)"/>
-                                <polyline points="2 9 22 9"/>
-                                <polyline points="12 2 7 9 12 22 17 9 12 2"/>
-                            </svg>
-                        </button>
-                    </div>
+                <!-- Scritta glitterata profumo -->
+                <div class="glitter-box relative p-7 rounded-2xl bg-black/60 border border-white/20 mb-8 overflow-hidden">
+                    <span class="glitter-dot" style="top:8%;left:10%;animation-delay:0s"></span><span class="glitter-dot" style="top:20%;left:82%;animation-delay:0.4s"></span><span class="glitter-dot" style="top:70%;left:14%;animation-delay:0.8s"></span><span class="glitter-dot" style="top:82%;left:88%;animation-delay:1.2s"></span><span class="glitter-dot" style="top:14%;left:48%;animation-delay:1.6s"></span><span class="glitter-dot" style="top:60%;left:92%;animation-delay:0.2s"></span><span class="glitter-dot" style="top:88%;left:40%;animation-delay:0.6s"></span><span class="glitter-dot" style="top:40%;left:6%;animation-delay:1.0s"></span><span class="glitter-dot" style="top:30%;left:60%;animation-delay:1.4s"></span><span class="glitter-dot" style="top:76%;left:62%;animation-delay:1.8s"></span><span class="glitter-dot" style="top:50%;left:30%;animation-delay:0.3s"></span><span class="glitter-dot" style="top:92%;left:16%;animation-delay:0.9s"></span>
+                    <p class="text-xs uppercase tracking-[0.3em] text-gray-400 mb-3 relative">Il Tocco Finale</p>
+                    <p class="glitter-text font-luxury text-3xl sm:text-4xl font-bold leading-snug relative">Indossa il tuo<br>profumo migliore</p>
+                    <p class="text-sm text-gray-300 mt-4 italic font-light relative">Lascia che sia la tua firma per tutta la notte ✨</p>
                 </div>
 
                 <div class="flex flex-col sm:flex-row gap-3 justify-center">
@@ -615,81 +635,39 @@
                 <span class="text-xs uppercase tracking-[0.3em] text-gray-400">Lista Ospiti Esclusiva</span>
                 <h2 class="text-3xl sm:text-4xl font-luxury text-metallic font-bold mt-2 mb-5">Conferma Presenza</h2>
 
-                <!-- Tuxedo with Rhinestone Gradient Image + Detailed Vector Fallback -->
-                <div class="relative max-w-[230px] sm:max-w-[260px] mx-auto mb-6 p-3 rounded-2xl bg-gradient-to-b from-white/10 to-black/80 border border-white/25 shadow-[0_0_30px_rgba(255,255,255,0.15)]">
-                    <img src="https://placehold.co/400x460/111115/e4e4e7?text=Smoking+Swarovski"
-                         onerror="this.style.display='none'; document.getElementById('tuxedo-strass-svg').style.display='block';"
-                         onload="this.style.display='none'; document.getElementById('tuxedo-strass-svg').style.display='block';"
-                         alt="Smoking Nero con Strass Argento"
-                         class="w-full h-auto rounded-xl object-cover">
-
-                    <!-- High-Detail SVG Illustration of the Black Tuxedo with Silver Strass Ombré -->
-                    <svg id="tuxedo-strass-svg" class="w-full h-auto rounded-xl drop-shadow-[0_10px_20px_rgba(0,0,0,0.9)]" viewBox="0 0 260 300" fill="none">
-                        <defs>
-                            <linearGradient id="tuxBackdrop" x1="0" y1="0" x2="0" y2="300" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#f4f4f5"/>
-                                <stop offset="100%" stop-color="#d4d4d8"/>
-                            </linearGradient>
-                            <linearGradient id="jacketBase" x1="130" y1="45" x2="130" y2="275" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#09090b"/>
-                                <stop offset="55%" stop-color="#121215"/>
-                                <stop offset="100%" stop-color="#27272a"/>
-                            </linearGradient>
-                            <linearGradient id="lapelShade" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#18181b"/>
-                                <stop offset="100%" stop-color="#050507"/>
-                            </linearGradient>
-                        </defs>
-                        <!-- Studio Light Background -->
-                        <rect width="260" height="300" rx="14" fill="url(#tuxBackdrop)"/>
-                        <!-- Mannequin Neck & Silver Cap -->
-                        <rect x="114" y="8" width="32" height="9" rx="2" fill="#a1a1aa" stroke="#52525b"/>
-                        <rect x="115" y="17" width="30" height="22" fill="#18181b"/>
-                        <!-- White Dress Shirt -->
-                        <polygon points="103,38 157,38 164,155 96,155" fill="#ffffff"/>
-                        <line x1="130" y1="55" x2="130" y2="155" stroke="#e4e4e7" stroke-width="1.5"/>
-                        <!-- Black Bow Tie -->
-                        <path d="M130 46 L111 37 C107 43, 107 51, 111 57 L130 49 L149 57 C153 51, 153 43, 149 37 Z" fill="#09090b"/>
-                        <rect x="126" y="42" width="8" height="11" rx="2" fill="#18181b"/>
-                        <!-- Vest -->
-                        <polygon points="104,88 130,130 156,88 156,220 104,220" fill="#111114"/>
-                        <circle cx="130" cy="142" r="2.2" fill="#3f3f46"/>
-                        <circle cx="130" cy="162" r="2.2" fill="#3f3f46"/>
-                        <circle cx="130" cy="182" r="2.2" fill="#3f3f46"/>
-                        <!-- Tuxedo Jacket & Sleeves -->
-                        <path d="M68 55 L104 38 L130 132 L156 38 L192 55 L214 252 L192 256 L180 135 L182 268 C160 274, 142 270, 134 258 L130 215 L126 258 C118 270, 100 274, 78 268 L80 135 L68 256 L46 252 Z" fill="url(#jacketBase)"/>
-                        <!-- Satin Peak Lapels -->
-                        <polygon points="104,38 89,78 103,86 98,96 130,145 130,132" fill="url(#lapelShade)" stroke="#27272a" stroke-width="0.8"/>
-                        <polygon points="156,38 171,78 157,86 162,96 130,145 130,132" fill="url(#lapelShade)" stroke="#27272a" stroke-width="0.8"/>
-                        <!-- Dense Silver Strass Gradient on Lower Jacket & Cuffs -->
-                        <g fill="#ffffff">
-                            <!-- Mid-level scattered crystals -->
-                            <circle cx="62" cy="155" r="0.9" opacity="0.55"/><circle cx="70" cy="168" r="1" opacity="0.65"/>
-                            <circle cx="92" cy="162" r="0.9" opacity="0.5"/><circle cx="110" cy="172" r="1" opacity="0.6"/>
-                            <circle cx="150" cy="170" r="1" opacity="0.6"/><circle cx="168" cy="160" r="0.9" opacity="0.55"/>
-                            <circle cx="190" cy="166" r="1" opacity="0.65"/><circle cx="198" cy="154" r="0.9" opacity="0.55"/>
-                            <!-- Heavy lower strass shimmer -->
-                            <circle cx="56" cy="195" r="1.1" opacity="0.8"/><circle cx="65" cy="202" r="1.2" opacity="0.9"/>
-                            <circle cx="53" cy="215" r="1.3" opacity="0.95"/><circle cx="62" cy="225" r="1.2" opacity="0.9"/>
-                            <circle cx="51" cy="238" r="1.4" opacity="1"/><circle cx="60" cy="245" r="1.3" opacity="0.95"/>
-                            <circle cx="88" cy="198" r="1.1" opacity="0.75"/><circle cx="102" cy="208" r="1.2" opacity="0.85"/>
-                            <circle cx="116" cy="202" r="1.1" opacity="0.8"/><circle cx="144" cy="204" r="1.1" opacity="0.8"/>
-                            <circle cx="158" cy="210" r="1.2" opacity="0.85"/><circle cx="172" cy="198" r="1.1" opacity="0.75"/>
-                            <circle cx="85" cy="224" r="1.3" opacity="0.9"/><circle cx="98" cy="232" r="1.3" opacity="0.95"/>
-                            <circle cx="112" cy="228" r="1.2" opacity="0.9"/><circle cx="148" cy="226" r="1.2" opacity="0.9"/>
-                            <circle cx="162" cy="234" r="1.3" opacity="0.95"/><circle cx="174" cy="222" r="1.3" opacity="0.9"/>
-                            <circle cx="83" cy="248" r="1.4" opacity="1"/><circle cx="95" cy="256" r="1.4" opacity="1"/>
-                            <circle cx="108" cy="252" r="1.3" opacity="0.95"/><circle cx="119" cy="260" r="1.4" opacity="1"/>
-                            <circle cx="141" cy="260" r="1.4" opacity="1"/><circle cx="152" cy="252" r="1.3" opacity="0.95"/>
-                            <circle cx="165" cy="256" r="1.4" opacity="1"/><circle cx="176" cy="248" r="1.4" opacity="1"/>
-                            <circle cx="195" cy="196" r="1.1" opacity="0.8"/><circle cx="204" cy="205" r="1.2" opacity="0.9"/>
-                            <circle cx="197" cy="218" r="1.3" opacity="0.95"/><circle cx="207" cy="228" r="1.2" opacity="0.9"/>
-                            <circle cx="199" cy="242" r="1.4" opacity="1"/><circle cx="209" cy="248" r="1.3" opacity="0.95"/>
-                        </g>
-                        <!-- Stand Pole -->
-                        <rect x="125" y="270" width="10" height="25" fill="#71717a"/>
-                        <rect x="95" y="292" width="70" height="5" rx="2" fill="#27272a"/>
-                    </svg>
+                <!-- Cristalli interattivi (al posto della foto) -->
+                <div class="relative max-w-[320px] sm:max-w-[360px] mx-auto mb-6 p-5 rounded-2xl bg-gradient-to-b from-white/10 to-black/80 border border-white/25 shadow-[0_0_30px_rgba(255,255,255,0.15)]">
+                    <p class="text-xs uppercase tracking-widest text-gray-300 mb-4">Tocca i cristalli per accenderli</p>
+                    <div id="rsvp-gems" class="grid grid-cols-3 gap-3 place-items-center">
+                        <button onclick="polishGem(this, 0)" class="gem-btn p-3 rounded-2xl bg-white/5 hover:bg-white/15 transition transform active:scale-90 flex items-center justify-center" aria-label="Cristallo 1">
+                            <svg class="gem-svg w-12 h-12 sm:w-14 sm:h-14 text-gray-500 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><polygon points="12 2 22 9 12 22 2 9 12 2" fill="rgba(255,255,255,0.2)"/><polyline points="2 9 22 9"/><polyline points="12 2 7 9 12 22 17 9 12 2"/></svg>
+                        </button>
+                        <button onclick="polishGem(this, 1)" class="gem-btn p-3 rounded-2xl bg-white/5 hover:bg-white/15 transition transform active:scale-90 flex items-center justify-center" aria-label="Cristallo 2">
+                            <svg class="gem-svg w-12 h-12 sm:w-14 sm:h-14 text-gray-500 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="rgba(255,255,255,0.2)"/><line x1="2" y1="9" x2="22" y2="9"/><polyline points="12 21 8 9 12 3 16 9 12 21"/></svg>
+                        </button>
+                        <button onclick="polishGem(this, 2)" class="gem-btn p-3 rounded-2xl bg-white/5 hover:bg-white/15 transition transform active:scale-90 flex items-center justify-center" aria-label="Cristallo 3">
+                            <svg class="gem-svg w-12 h-12 sm:w-14 sm:h-14 text-gray-500 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><polygon points="12 2 20 6 22 14 16 21 8 21 2 14 4 6 12 2" fill="rgba(255,255,255,0.2)"/><polyline points="12 2 12 12 22 14"/><polyline points="12 12 2 14"/><polyline points="12 12 8 21"/><polyline points="12 12 16 21"/></svg>
+                        </button>
+                        <button onclick="polishGem(this, 3)" class="gem-btn p-3 rounded-2xl bg-white/5 hover:bg-white/15 transition transform active:scale-90 flex items-center justify-center" aria-label="Cristallo 4">
+                            <svg class="gem-svg w-12 h-12 sm:w-14 sm:h-14 text-gray-500 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><polygon points="12 2 22 9 12 22 2 9 12 2" fill="rgba(255,255,255,0.2)"/><polyline points="2 9 22 9"/><polyline points="12 2 7 9 12 22 17 9 12 2"/></svg>
+                        </button>
+                        <button onclick="polishGem(this, 4)" class="gem-btn p-3 rounded-2xl bg-white/5 hover:bg-white/15 transition transform active:scale-90 flex items-center justify-center" aria-label="Cristallo 5">
+                            <svg class="gem-svg w-12 h-12 sm:w-14 sm:h-14 text-gray-500 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="rgba(255,255,255,0.2)"/><line x1="2" y1="9" x2="22" y2="9"/><polyline points="12 21 8 9 12 3 16 9 12 21"/></svg>
+                        </button>
+                        <button onclick="polishGem(this, 5)" class="gem-btn p-3 rounded-2xl bg-white/5 hover:bg-white/15 transition transform active:scale-90 flex items-center justify-center" aria-label="Cristallo 6">
+                            <svg class="gem-svg w-12 h-12 sm:w-14 sm:h-14 text-gray-500 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><polygon points="12 2 20 6 22 14 16 21 8 21 2 14 4 6 12 2" fill="rgba(255,255,255,0.2)"/><polyline points="12 2 12 12 22 14"/><polyline points="12 12 2 14"/><polyline points="12 12 8 21"/><polyline points="12 12 16 21"/></svg>
+                        </button>
+                        <button onclick="polishGem(this, 6)" class="gem-btn p-3 rounded-2xl bg-white/5 hover:bg-white/15 transition transform active:scale-90 flex items-center justify-center" aria-label="Cristallo 7">
+                            <svg class="gem-svg w-12 h-12 sm:w-14 sm:h-14 text-gray-500 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><polygon points="12 2 22 9 12 22 2 9 12 2" fill="rgba(255,255,255,0.2)"/><polyline points="2 9 22 9"/><polyline points="12 2 7 9 12 22 17 9 12 2"/></svg>
+                        </button>
+                        <button onclick="polishGem(this, 7)" class="gem-btn p-3 rounded-2xl bg-white/5 hover:bg-white/15 transition transform active:scale-90 flex items-center justify-center" aria-label="Cristallo 8">
+                            <svg class="gem-svg w-12 h-12 sm:w-14 sm:h-14 text-gray-500 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><polygon points="6 3 18 3 22 9 12 21 2 9 6 3" fill="rgba(255,255,255,0.2)"/><line x1="2" y1="9" x2="22" y2="9"/><polyline points="12 21 8 9 12 3 16 9 12 21"/></svg>
+                        </button>
+                        <button onclick="polishGem(this, 8)" class="gem-btn p-3 rounded-2xl bg-white/5 hover:bg-white/15 transition transform active:scale-90 flex items-center justify-center" aria-label="Cristallo 9">
+                            <svg class="gem-svg w-12 h-12 sm:w-14 sm:h-14 text-gray-500 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><polygon points="12 2 20 6 22 14 16 21 8 21 2 14 4 6 12 2" fill="rgba(255,255,255,0.2)"/><polyline points="12 2 12 12 22 14"/><polyline points="12 12 2 14"/><polyline points="12 12 8 21"/><polyline points="12 12 16 21"/></svg>
+                        </button>
+                    </div>
+                    <p id="gem-counter" class="mt-4 text-[11px] uppercase tracking-[0.25em] text-gray-400">0 / 9 accesi</p>
                 </div>
 
                 <!-- Confirmation Deadline & Allergies Notice Box -->
@@ -736,6 +714,12 @@
         <i class="fa-solid fa-sparkles text-gray-300"></i>
         <span id="toast-text">Messaggio</span>
     </div>
+
+    <!-- Musica di sottofondo: YouTube (player nascosto) -->
+    <div id="yt-wrap" style="position:fixed;left:-9999px;top:0;width:200px;height:120px;overflow:hidden;" aria-hidden="true"><div id="yt-player"></div></div>
+    <button id="music-btn" onclick="toggleMusic()" title="Musica" aria-label="Musica on/off" class="fixed bottom-16 right-4 z-40 w-11 h-11 rounded-full bg-zinc-900/90 border border-white/30 text-white flex items-center justify-center hover:border-white transition">
+        <i id="music-icon" class="fa-solid fa-volume-xmark"></i>
+    </button>
 
     <!-- Footer -->
     <footer class="relative z-30 w-full py-4 px-6 text-center border-t border-white/10 bg-black/60 text-[11px] text-gray-500 tracking-widest uppercase">
@@ -1111,16 +1095,15 @@
 
             positions.forEach((pos, idx) => {
                 const gem = document.createElement('div');
-                gem.className = 'swarovski-gem pointer-events-auto swarovski-sparkle';
-                gem.style.animationDelay = `${idx * 0.35}s`;
-                if (pos.top) gem.style.top = pos.top;
+                gem.className = 'swarovski-gem pointer-events-auto';
+                                if (pos.top) gem.style.top = pos.top;
                 if (pos.bottom) gem.style.bottom = pos.bottom;
                 if (pos.left) gem.style.left = pos.left;
                 if (pos.right) gem.style.right = pos.right;
 
                 const gradId = `strassGrad-${idx}`;
                 gem.innerHTML = `
-                    <svg width="${pos.size}" height="${pos.size}" viewBox="0 0 40 40" fill="none">
+                    <svg class="swarovski-sparkle" style="animation-delay:${idx * 0.35}s" width="${pos.size}" height="${pos.size}" viewBox="0 0 40 40" fill="none">
                         <defs>
                             <radialGradient id="${gradId}" cx="35%" cy="30%" r="70%">
                                 <stop offset="0%" stop-color="#ffffff"/>
@@ -1146,7 +1129,8 @@
                 `;
 
                 gem.addEventListener('click', (e) => {
-                    triggerPerfumeSpray(e.clientX, e.clientY, true);
+                    sparkleBurst(e.clientX, e.clientY, 30);
+                    playChime(idx);
                     showToast('Strass Swarovski attivato ✨');
                 });
 
@@ -1181,8 +1165,163 @@
                 spawnCursorSparkle(e.touches[0].clientX, e.touches[0].clientY);
             }
         }, { passive: true });
+
+        /* =========================================================================
+           FUNZIONI AGGIUNTE: COUNTDOWN, CRISTALLI, COLORI, MUSICA
+           ========================================================================= */
+
+        // --- Countdown verso il 27 Febbraio alle 20:00 ---
+        function getPartyDate() {
+            const now = new Date();
+            let target = new Date(now.getFullYear(), 1, 27, 20, 0, 0);
+            // se la festa di quest'anno è già finita (da più di 12 ore), punta all'anno dopo
+            if (now - target > 12 * 3600 * 1000) {
+                target = new Date(now.getFullYear() + 1, 1, 27, 20, 0, 0);
+            }
+            return target;
+        }
+
+        function updateCountdown() {
+            const diff = getPartyDate() - new Date();
+            const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v).padStart(2, '0'); };
+            if (diff <= 0) {
+                set('cd-days', 0); set('cd-hours', 0); set('cd-mins', 0); set('cd-secs', 0);
+                return;
+            }
+            set('cd-days', Math.floor(diff / 86400000));
+            set('cd-hours', Math.floor((diff % 86400000) / 3600000));
+            set('cd-mins', Math.floor((diff % 3600000) / 60000));
+            set('cd-secs', Math.floor((diff % 60000) / 1000));
+        }
+
+        // --- Scintille / bagliori ---
+        function sparkleBurst(x, y, n = 22) {
+            for (let i = 0; i < n; i++) {
+                const a = Math.random() * Math.PI * 2;
+                const sp = Math.random() * 6 + 1.5;
+                mistParticles.push({
+                    type: 'glint', x, y,
+                    vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+                    radius: Math.random() * 2.6 + 1.2,
+                    alpha: 1, decay: 0.02 + Math.random() * 0.015,
+                    drag: 0.93, turbulence: Math.random() * Math.PI * 2
+                });
+            }
+        }
+
+        // --- Suono "cristallo" ---
+        let chimeSynth = null;
+        const chimeNotes = ['C6', 'E6', 'G6', 'A6', 'D7', 'B6', 'F6', 'E7', 'G7'];
+        function playChime(i) {
+            try {
+                if (typeof Tone === 'undefined') return;
+                Tone.start();
+                if (!chimeSynth) {
+                    chimeSynth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.005, decay: 0.35, sustain: 0, release: 0.9 }
+                    }).toDestination();
+                    chimeSynth.volume.value = -14;
+                }
+                chimeSynth.triggerAttackRelease(chimeNotes[i % chimeNotes.length], '8n');
+            } catch (e) { /* audio non disponibile */ }
+        }
+
+        // --- Cristalli nella pagina di conferma ---
+        function polishGem(btn, idx = 0) {
+            btn.classList.toggle('gem-lit');
+            const r = btn.getBoundingClientRect();
+            const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+            sparkleBurst(cx, cy, btn.classList.contains('gem-lit') ? 26 : 8);
+            playChime(idx);
+
+            const all = document.querySelectorAll('#rsvp-gems .gem-btn');
+            const lit = document.querySelectorAll('#rsvp-gems .gem-lit').length;
+            const counter = document.getElementById('gem-counter');
+            if (counter) counter.textContent = lit + ' / ' + all.length + ' accesi';
+            if (lit === all.length) {
+                showToast('Tutti i cristalli accesi! Ti aspetto ✨');
+                all.forEach(b => {
+                    const rr = b.getBoundingClientRect();
+                    sparkleBurst(rr.left + rr.width / 2, rr.top + rr.height / 2, 14);
+                });
+            }
+        }
+
+        // --- Palette dress code ---
+        function selectColorVibe(name, desc) {
+            const box = document.getElementById('vibe-feedback');
+            if (box) {
+                box.innerHTML = '<strong class="text-white">' + name + '</strong> — ' + desc;
+            }
+            if (window.event && window.event.currentTarget) {
+                const r = window.event.currentTarget.getBoundingClientRect();
+                sparkleBurst(r.left + r.width / 2, r.top + r.height / 2, 18);
+            }
+        }
+
+        // --- Musica di sottofondo (YouTube) ---
+        const YT_VIDEO_ID = 'c58oIrZOz2Y';
+        let ytPlayer = null, ytReady = false, wantPlay = false;
+
+        function setMusicUI(on) {
+            const btn = document.getElementById('music-btn');
+            const icon = document.getElementById('music-icon');
+            if (!btn || !icon) return;
+            btn.classList.toggle('playing', on);
+            icon.className = on ? 'fa-solid fa-music' : 'fa-solid fa-volume-xmark';
+        }
+
+        // carica l'API di YouTube
+        (function () {
+            const tag = document.createElement('script');
+            tag.src = 'https://www.youtube.com/iframe_api';
+            document.head.appendChild(tag);
+        })();
+
+        window.onYouTubeIframeAPIReady = function () {
+            ytPlayer = new YT.Player('yt-player', {
+                width: '200', height: '120',
+                videoId: YT_VIDEO_ID,
+                playerVars: { controls: 0, playsinline: 1, rel: 0, loop: 1, playlist: YT_VIDEO_ID },
+                events: {
+                    onReady: () => {
+                        ytReady = true;
+                        ytPlayer.setVolume(60);
+                        if (wantPlay) ytPlayer.playVideo();
+                    },
+                    onStateChange: (e) => {
+                        setMusicUI(e.data === 1);
+                        if (e.data === 0) ytPlayer.playVideo();
+                    },
+                    onError: () => showToast('Impossibile riprodurre la canzone')
+                }
+            });
+        };
+
+        function startMusic() {
+            wantPlay = true;
+            if (ytReady && ytPlayer) ytPlayer.playVideo();
+        }
+
+        function toggleMusic() {
+            if (wantPlay && ytReady && ytPlayer && ytPlayer.getPlayerState() === 1) {
+                wantPlay = false;
+                ytPlayer.pauseVideo();
+                setMusicUI(false);
+            } else {
+                startMusic();
+            }
+        }
+
+        // Parte al primo tocco/click (i browser bloccano l'audio automatico)
+        document.addEventListener('pointerdown', (ev) => {
+            if (ev.target.closest && ev.target.closest('#music-btn')) return;
+            startMusic();
+        }, { once: true });
+
         function copyInviteDetails() {
-            const text = "Invito 18° Compleanno! Il compleanno è il 26 Febbraio, ma festeggiamo Sabato 27 Febbraio alle ore 21:00 presso La Conchiglia. Dress code: Grigio Argento, Nero & dettagli Swarovski. Conferma presenza ed eventuali allergie entro il 20 Febbraio!";
+            const text = "Invito 18° Compleanno! Il compleanno è il 26 Febbraio, ma festeggiamo Sabato 27 Febbraio alle ore 20:00 presso La Conchiglia. Dress code: Nero e Argento / Grigio. Indossa il tuo profumo migliore! Conferma presenza ed eventuali allergie entro il 20 Febbraio!";
             const tempInput = document.createElement('textarea');
             tempInput.value = text;
             document.body.appendChild(tempInput);
@@ -1230,3 +1369,4 @@
     </script>
 </body>
 </html>
+
