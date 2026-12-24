@@ -1,0 +1,2085 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>La Nostra Grandissima Famiglia • Album Condiviso</title>
+  <meta name="description" content="Dove ogni sorriso, ogni smorfia e ogni festa restano per sempre." />
+
+  <!-- Google Fonts: Fraunces (titoli editoriali/corsivi) & Plus Jakarta Sans (UI e testi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF5EE',
+            sand: '#F3E9DC',
+            terracotta: '#C85A3A',
+            'terracotta-dark': '#A34327',
+            amberwarm: '#D9933D',
+            gold: '#D4A04A',
+            sage: '#4A6B57',
+            espresso: '#2D211C',
+            'espresso-soft': '#685247',
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-a: #FAF5EE;
+      --bg-b: #F3E9DC;
+      --terracotta: #C85A3A;
+      --gold: #D4A04A;
+      --espresso: #2D211C;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: var(--espresso);
+      background: linear-gradient(155deg, var(--bg-a) 0%, var(--bg-b) 100%);
+      background-attachment: fixed;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    /* Sfondo caldo vivo con sfumature pesca/ambra */
+    .ambient-bg {
+      position: fixed;
+      inset: -12%;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(217, 147, 61, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 88% 22%, rgba(200, 90, 58, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 50% 88%, rgba(74, 107, 87, 0.12) 0%, transparent 50%),
+        linear-gradient(150deg, #FAF5EE 0%, #F3E9DC 100%);
+      animation: ambientBreathe 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes ambientBreathe {
+      0% { transform: scale(1) translate(0, 0); }
+      100% { transform: scale(1.04) translate(-1%, 1%); }
+    }
+
+    /* Canvas bokeh dorato & canvas coriandoli */
+    #bokeh-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 95;
+      pointer-events: none;
+    }
+
+    /* Titolo principale con riflesso caldo */
+    .title-gradient {
+      background: linear-gradient(110deg, #B84A2C 0%, #C85A3A 28%, #D9933D 55%, #C85A3A 78%, #A34327 100%);
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: titleShimmer 9s ease-in-out infinite;
+    }
+
+    @keyframes titleShimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* Pulsante CTA con effetto shimmer */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #C85A3A 0%, #A34327 100%);
+      box-shadow: 0 14px 28px -8px rgba(200, 90, 58, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.25) inset;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+      transform: skewX(-22deg);
+      animation: shimmerSweep 4.2s ease-in-out infinite;
+    }
+
+    @keyframes shimmerSweep {
+      0%, 55% { left: -130%; }
+      85%, 100% { left: 165%; }
+    }
+
+    .btn-shimmer:hover {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow: 0 20px 36px -10px rgba(200, 90, 58, 0.6);
+    }
+
+    .btn-shimmer:active {
+      transform: scale(0.98);
+    }
+
+    /* Polaroid fluttuanti nella Hero */
+    .hero-polaroid {
+      background: #FFFCF8;
+      padding: 7px 7px 20px 7px;
+      border-radius: 10px;
+      box-shadow: 0 14px 30px -10px rgba(45, 33, 28, 0.18), 0 2px 6px rgba(45, 33, 28, 0.06);
+      transform: rotate(var(--rot, 0deg));
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      animation: floatCard var(--dur, 9s) ease-in-out infinite alternate;
+    }
+
+    .hero-polaroid:hover {
+      transform: rotate(0deg) translateY(-6px) scale(1.05);
+      box-shadow: 0 22px 42px -12px rgba(45, 33, 28, 0.25);
+      animation-play-state: paused;
+      z-index: 15;
+    }
+
+    @keyframes floatCard {
+      0% { transform: translateY(0) rotate(var(--rot, 0deg)); }
+      100% { transform: translateY(-9px) rotate(calc(var(--rot, 0deg) + 1.6deg)); }
+    }
+
+    /* Barra sticky vetro smerigliato */
+    .glass-sticky {
+      background: rgba(250, 245, 238, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(200, 90, 58, 0.14);
+    }
+
+    /* Card Polaroid della galleria */
+    .polaroid-card {
+      background: #FFFCF8;
+      border-radius: 14px;
+      padding: 10px 10px 14px 10px;
+      box-shadow:
+        0 10px 26px -10px rgba(45, 33, 28, 0.14),
+        0 2px 6px rgba(45, 33, 28, 0.05),
+        0 0 0 1px rgba(200, 90, 58, 0.09);
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+      opacity: 1;
+    }
+
+    .polaroid-card:hover {
+      transform: rotate(0deg) translateY(-5px) scale(1.015);
+      box-shadow:
+        0 22px 38px -14px rgba(45, 33, 28, 0.22),
+        0 0 0 1px rgba(200, 90, 58, 0.22);
+      z-index: 10;
+    }
+
+    .reveal-photo {
+      animation: photoReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes photoReveal {
+      from { opacity: 0.4; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Animazione cuore mi piace */
+    .heart-pop {
+      animation: heartPop 0.42s cubic-bezier(0.17, 0.89, 0.32, 1.49);
+    }
+
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.36); }
+      100% { transform: scale(1); }
+    }
+
+    /* Nascondi scrollbar sulle pillole categoria */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Transizioni modali */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: translateY(16px) scale(0.97);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .ambient-bg { animation: none; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta/20 selection:text-espresso">
+
+  <!-- Sfondo caldo animato -->
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <!-- Particelle bokeh dorate -->
+  <canvas id="bokeh-canvas" aria-hidden="true"></canvas>
+  <!-- Coriandoli celebrativi -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- ==================== HERO PRINCIPALE ==================== -->
+  <header id="home" class="relative min-h-[100dvh] w-full flex flex-col items-center justify-center px-5 py-12 overflow-hidden">
+    <div class="relative z-10 max-w-5xl w-full mx-auto text-center flex flex-col items-center">
+
+      <!-- Badge superiore -->
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-md border border-terracotta/20 shadow-sm mb-6">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amberwarm opacity-75"></span>
+          <span id="hero-status-dot" class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amberwarm"></span>
+        </span>
+        <span class="text-xs sm:text-sm font-semibold tracking-wide text-espresso-soft">
+          Album dei nostri ricordi condiviso
+        </span>
+      </div>
+
+      <!-- Titolo principale -->
+      <h1 class="font-serif text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tight leading-[1.08] text-espresso mb-5">
+        <span class="italic title-gradient">La Nostra Grandissima</span><br />
+        <span>Famiglia</span>
+      </h1>
+
+      <!-- Sottotitolo affettuoso -->
+      <p class="text-base sm:text-lg md:text-xl text-espresso-soft max-w-xl leading-relaxed mb-8 font-medium">
+        Dove ogni sorriso, ogni smorfia e ogni festa restano per sempre.
+      </p>
+
+      <!-- Pulsanti principali -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-10">
+        <a href="#galleria" class="btn-shimmer min-h-[52px] px-7 py-3 rounded-full text-white font-semibold text-base inline-flex items-center gap-2.5 cursor-pointer">
+          <span>Esplora la Galleria</span>
+          <span aria-hidden="true" class="text-lg leading-none">↓</span>
+        </a>
+        <button id="hero-add-btn" type="button" class="min-h-[52px] px-6 py-3 rounded-full bg-white/88 hover:bg-white border border-terracotta/25 text-espresso font-semibold text-base inline-flex items-center gap-2 shadow-sm hover:shadow-md transition active:scale-95 cursor-pointer">
+          <svg class="w-5 h-5 text-terracotta" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          <span>Aggiungi Foto</span>
+        </button>
+      </div>
+
+      <!-- Composizione decorativa animata di Polaroid (mostra le prime foto caricate o card illustrate calde) -->
+      <div id="hero-polaroids" class="w-full max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-5 px-1 items-center">
+        <!-- Popolato da JS -->
+      </div>
+
+      <!-- Riepilogo stato sync nella Hero -->
+      <button id="hero-sync-pill" type="button" class="mt-8 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/70 hover:bg-white border border-terracotta/15 text-xs font-medium text-espresso-soft shadow-sm transition cursor-pointer">
+        <span id="hero-sync-indicator" class="w-2 h-2 rounded-full bg-amberwarm"></span>
+        <span id="hero-sync-label">Connessione al cloud in corso...</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== SEZIONE GALLERIA ==================== -->
+  <section id="galleria" class="relative w-full min-h-[100dvh] pb-28 scroll-mt-0">
+
+    <!-- Barra sticky in vetro smerigliato -->
+    <div class="sticky top-0 z-40 glass-sticky">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 space-y-2.5">
+
+        <!-- Riga superiore: badge sync + azioni principali -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+
+          <!-- Badge di stato sincronizzazione in tempo reale -->
+          <button
+            id="sync-status-btn"
+            type="button"
+            class="min-h-[40px] px-3.5 py-1.5 rounded-full bg-amberwarm/15 border border-amberwarm/35 text-espresso text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition hover:brightness-95 cursor-pointer"
+            title="Tocca per dettagli sul cloud e backup"
+          >
+            <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-amberwarm shrink-0"></span>
+            <span id="sync-text" class="truncate max-w-[195px] sm:max-w-none">Connessione al cloud...</span>
+            <svg class="w-3.5 h-3.5 opacity-70 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </button>
+
+          <!-- Pulsanti rapidi -->
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <button id="batch-upload-btn" type="button" class="min-h-[40px] px-3 sm:px-3.5 rounded-full bg-white/85 hover:bg-white border border-terracotta/20 text-espresso font-semibold text-xs sm:text-sm inline-flex items-center gap-1.5 shadow-sm transition active:scale-95 cursor-pointer">
+              <svg class="w-4 h-4 text-terracotta shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span class="hidden sm:inline">Carica più foto</span>
+              <span class="sm:hidden">Multiple</span>
+            </button>
+
+            <button id="open-cloud-info-btn" type="button" class="min-h-[40px] px-3 rounded-full bg-white/85 hover:bg-white border border-terracotta/20 text-espresso font-semibold text-xs sm:text-sm inline-flex items-center gap-1.5 shadow-sm transition active:scale-95 cursor-pointer">
+              <svg class="w-4 h-4 text-sage shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+              </svg>
+              <span class="hidden md:inline">Guida / Info Cloud</span>
+            </button>
+
+            <button id="open-upload-btn" type="button" class="min-h-[40px] px-3.5 sm:px-4 rounded-full bg-gradient-to-r from-terracotta to-terracotta-dark text-white font-semibold text-xs sm:text-sm inline-flex items-center gap-1.5 shadow-md shadow-terracotta/25 hover:shadow-lg transition active:scale-95 cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Aggiungi Foto</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Riga inferiore: filtri categoria + ricerca + contatore -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+          <nav aria-label="Filtra per categoria" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" data-filter="Tutte" class="filter-pill min-h-[38px] shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-espresso text-cream shadow-sm">
+              Tutte
+            </button>
+            <button type="button" data-filter="Feste" class="filter-pill min-h-[38px] shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-white/80 text-espresso-soft hover:bg-white border border-terracotta/15">
+              Feste
+            </button>
+            <button type="button" data-filter="Momenti buffi" class="filter-pill min-h-[38px] shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-white/80 text-espresso-soft hover:bg-white border border-terracotta/15">
+              Momenti buffi
+            </button>
+            <button type="button" data-filter="Famiglia" class="filter-pill min-h-[38px] shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-white/80 text-espresso-soft hover:bg-white border border-terracotta/15">
+              Famiglia
+            </button>
+            <button type="button" data-filter="Nuovi ricordi" class="filter-pill min-h-[38px] shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-white/80 text-espresso-soft hover:bg-white border border-terracotta/15">
+              Nuovi ricordi
+            </button>
+          </nav>
+
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span id="photo-counter" class="text-xs font-semibold text-espresso-soft whitespace-nowrap px-2.5 py-1 rounded-full bg-white/75 border border-terracotta/10">
+              0 / 7 cornici piene
+            </span>
+            <div class="relative flex-1 md:w-56">
+              <svg class="w-4 h-4 text-espresso-soft/60 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Cerca ricordo..."
+                class="w-full min-h-[38px] pl-9 pr-3 rounded-full bg-white/88 border border-terracotta/15 text-xs sm:text-sm text-espresso placeholder:text-espresso-soft/50 focus:outline-none focus:ring-2 focus:ring-terracotta/30"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Banner avviso se in modalità locale / errore cloud -->
+    <div id="local-mode-banner" class="hidden max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4">
+      <div class="rounded-2xl bg-amberwarm/15 border border-amberwarm/40 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+        <div class="flex items-start gap-2.5 text-xs sm:text-sm text-espresso">
+          <span class="text-base leading-none mt-0.5">⚠️</span>
+          <div>
+            <p class="font-semibold">Modalità locale attiva — le foto non sono ancora condivise tra telefoni</p>
+            <p id="local-banner-reason" class="text-xs text-espresso-soft mt-0.5">Le foto che carichi restano salvate in questo browser tramite IndexedDB.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="banner-retry-btn" type="button" class="min-h-[38px] px-3.5 rounded-full bg-amberwarm text-white text-xs font-semibold hover:brightness-95 transition cursor-pointer">
+            Riprova cloud
+          </button>
+          <button id="banner-info-btn" type="button" class="min-h-[38px] px-3.5 rounded-full bg-white border border-amberwarm/40 text-espresso text-xs font-semibold hover:bg-cream transition cursor-pointer">
+            Dettagli
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Intestazione galleria -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 pb-2 flex items-end justify-between gap-3">
+      <div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">Le Nostre Polaroid</h2>
+        <p class="text-xs sm:text-sm text-espresso-soft mt-0.5">
+          Tocca una cornice per inserire la foto vera, oppure usa <span class="font-semibold text-terracotta">Carica più foto</span> per riempirle tutte insieme.
+        </p>
+      </div>
+    </div>
+
+    <!-- Barra progresso compressione/upload globale -->
+    <div id="global-progress" class="hidden max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-2">
+      <div class="rounded-2xl bg-white/90 border border-terracotta/20 px-4 py-3 shadow-sm flex items-center gap-3">
+        <svg class="w-5 h-5 text-terracotta animate-spin shrink-0" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+        </svg>
+        <div class="flex-1 min-w-0">
+          <p id="global-progress-text" class="text-xs sm:text-sm font-semibold text-espresso truncate">Ottimizzazione foto...</p>
+          <div class="w-full h-1.5 bg-sand rounded-full overflow-hidden mt-1.5">
+            <div id="global-progress-bar" class="h-full bg-terracotta transition-all duration-300" style="width: 30%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Griglia Polaroid (7 slot preimpostati + nuovi ricordi) -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4">
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6 items-start">
+        <!-- Popolato da JS -->
+      </div>
+
+      <!-- Stato vuoto quando ricerca/filtro non trova risultati -->
+      <div id="empty-state" class="hidden text-center py-20 px-4">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-white/85 flex items-center justify-center text-3xl shadow-sm">📷</div>
+        <h3 class="font-serif text-xl font-semibold text-espresso mb-1.5">Nessun ricordo in questo filtro</h3>
+        <p class="text-sm text-espresso-soft mb-5">Prova a selezionare "Tutte" oppure aggiungi una nuova foto.</p>
+        <button id="empty-reset-btn" type="button" class="min-h-[44px] px-5 py-2.5 rounded-full bg-espresso text-cream text-sm font-semibold cursor-pointer">
+          Mostra tutte le foto
+        </button>
+      </div>
+    </div>
+
+    <!-- FAB mobile "+" -->
+    <button id="fab-upload-btn" type="button" aria-label="Aggiungi foto" class="sm:hidden fixed bottom-6 right-5 z-40 w-14 h-14 rounded-full bg-gradient-to-br from-terracotta to-terracotta-dark text-white shadow-xl shadow-terracotta/40 flex items-center justify-center active:scale-90 transition cursor-pointer">
+      <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+      </svg>
+    </button>
+  </section>
+
+  <!-- Input nascosto per singolo slot_X -->
+  <input id="slot-file-input" type="file" accept="image/*" class="sr-only" />
+  <!-- Input nascosto per caricamento multiplo (batch) -->
+  <input id="batch-file-input" type="file" accept="image/*" multiple class="sr-only" />
+
+  <!-- ==================== MODALE: AGGIUNGI NUOVO RICORDO ==================== -->
+  <div id="upload-modal" class="modal-backdrop fixed inset-0 z-50 bg-espresso/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title">
+    <div class="modal-panel w-full sm:max-w-lg bg-cream rounded-t-3xl sm:rounded-3xl shadow-2xl border border-white/70 max-h-[92dvh] overflow-y-auto">
+      <div class="sticky top-0 bg-cream/95 backdrop-blur-md px-6 pt-5 pb-4 border-b border-terracotta/10 flex items-center justify-between z-10">
+        <div>
+          <h3 id="upload-modal-title" class="font-serif text-xl sm:text-2xl font-semibold text-espresso">Aggiungi Nuovo Ricordo</h3>
+          <p id="upload-modal-sub" class="text-xs text-espresso-soft mt-0.5">Compressione automatica per salvataggio rapido</p>
+        </div>
+        <button id="close-upload-modal" type="button" aria-label="Chiudi" class="min-h-[44px] min-w-[44px] rounded-full hover:bg-terracotta/10 flex items-center justify-center text-espresso-soft cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="upload-form" class="p-6 space-y-4">
+        <!-- Selezione foto -->
+        <div>
+          <label class="block text-sm font-semibold text-espresso mb-1.5">Foto (galleria o fotocamera)</label>
+          <div id="dropzone" class="relative border-2 border-dashed border-terracotta/35 rounded-2xl bg-white/80 hover:bg-white transition cursor-pointer min-h-[168px] flex flex-col items-center justify-center p-4 text-center overflow-hidden">
+            <input id="modal-photo-input" type="file" accept="image/*" class="sr-only" />
+            <div id="dropzone-placeholder" class="flex flex-col items-center gap-2 pointer-events-none">
+              <div class="w-12 h-12 rounded-full bg-sand flex items-center justify-center text-terracotta">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <p class="text-sm font-semibold text-espresso">Tocca per scegliere una foto</p>
+              <p class="text-xs text-espresso-soft">Ottimizzazione adattiva sicura (&lt; 450 KB)</p>
+            </div>
+            <img id="upload-preview" src="" alt="Anteprima foto" class="hidden w-full max-h-60 object-contain rounded-xl" />
+          </div>
+          <p id="compression-info" class="hidden text-[11px] font-medium text-sage mt-1.5"></p>
+        </div>
+
+        <!-- Titolo -->
+        <div>
+          <label for="caption-input" class="block text-sm font-semibold text-espresso mb-1">Titolo</label>
+          <input id="caption-input" type="text" maxlength="100" required placeholder="Es. Domenica tutti insieme" class="w-full min-h-[46px] px-4 rounded-xl bg-white border border-terracotta/20 text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/30" />
+        </div>
+
+        <!-- Autore -->
+        <div>
+          <label for="author-input" class="block text-sm font-semibold text-espresso mb-1">Chi la carica? <span class="font-normal text-espresso-soft">(ricordato)</span></label>
+          <input id="author-input" type="text" maxlength="40" placeholder="Es. Giulia" class="w-full min-h-[46px] px-4 rounded-xl bg-white border border-terracotta/20 text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/30" />
+        </div>
+
+        <!-- Categoria -->
+        <div>
+          <label class="block text-sm font-semibold text-espresso mb-1.5">Categoria</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="category" value="Feste" class="sr-only peer" />
+              <div class="min-h-[42px] flex items-center justify-center rounded-xl border border-terracotta/20 bg-white text-xs font-semibold text-espresso-soft peer-checked:bg-terracotta peer-checked:text-white peer-checked:border-terracotta transition">Feste</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="category" value="Momenti buffi" class="sr-only peer" />
+              <div class="min-h-[42px] flex items-center justify-center rounded-xl border border-terracotta/20 bg-white text-xs font-semibold text-espresso-soft peer-checked:bg-terracotta peer-checked:text-white peer-checked:border-terracotta transition">Momenti buffi</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="category" value="Famiglia" class="sr-only peer" />
+              <div class="min-h-[42px] flex items-center justify-center rounded-xl border border-terracotta/20 bg-white text-xs font-semibold text-espresso-soft peer-checked:bg-terracotta peer-checked:text-white peer-checked:border-terracotta transition">Famiglia</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="category" value="Nuovi ricordi" class="sr-only peer" checked />
+              <div class="min-h-[42px] flex items-center justify-center rounded-xl border border-terracotta/20 bg-white text-xs font-semibold text-espresso-soft peer-checked:bg-terracotta peer-checked:text-white peer-checked:border-terracotta transition">Nuovi ricordi</div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Didascalia / Data opzionale -->
+        <div>
+          <label for="note-input" class="block text-sm font-semibold text-espresso mb-1">Didascalia / Data <span class="font-normal text-espresso-soft">(opzionale)</span></label>
+          <input id="note-input" type="text" maxlength="160" placeholder="Es. Natale a casa del nonno" class="w-full min-h-[46px] px-4 rounded-xl bg-white border border-terracotta/20 text-sm text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/30" />
+        </div>
+
+        <!-- Errore inline -->
+        <div id="upload-error" class="hidden rounded-xl bg-terracotta/10 border border-terracotta/25 text-terracotta-dark text-xs font-medium px-4 py-3"></div>
+
+        <!-- Invio -->
+        <button id="submit-upload-btn" type="submit" class="w-full min-h-[50px] rounded-full bg-gradient-to-r from-terracotta to-terracotta-dark text-white font-semibold text-base shadow-lg shadow-terracotta/30 hover:shadow-xl transition active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60">
+          <svg id="upload-spinner" class="hidden w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+          </svg>
+          <span id="submit-upload-label">Salva nell'Album</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== LIGHTBOX A SCHERMO INTERO ==================== -->
+  <div id="lightbox-modal" class="modal-backdrop fixed inset-0 z-50 bg-espresso/92 backdrop-blur-md flex flex-col items-center justify-between p-3 sm:p-6" role="dialog" aria-modal="true" aria-label="Foto ingrandita">
+    <div class="w-full max-w-5xl flex items-center justify-between gap-2 text-cream">
+      <div id="lightbox-counter" class="text-xs sm:text-sm font-medium opacity-85">1 / 1</div>
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="lightbox-replace-btn" type="button" class="min-h-[42px] px-3 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span class="hidden sm:inline">Sostituisci</span>
+        </button>
+        <button id="lightbox-download-btn" type="button" class="min-h-[42px] px-3 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span class="hidden sm:inline">Scarica</span>
+        </button>
+        <button id="lightbox-delete-btn" type="button" class="min-h-[42px] px-3 rounded-full bg-terracotta hover:bg-terracotta-dark text-white text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+          </svg>
+          <span class="hidden sm:inline">Elimina</span>
+        </button>
+        <button id="lightbox-close-btn" type="button" aria-label="Chiudi" class="min-h-[42px] min-w-[42px] rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="lightbox-stage" class="relative flex-1 w-full max-w-5xl flex items-center justify-center my-2 min-h-0">
+      <button id="lightbox-prev-btn" type="button" aria-label="Foto precedente" class="absolute left-1 sm:left-3 z-10 min-h-[44px] min-w-[44px] rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition backdrop-blur-sm cursor-pointer">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <img id="lightbox-img" src="" alt="" class="max-w-[92vw] max-h-[68dvh] object-contain rounded-2xl shadow-2xl select-none" />
+
+      <button id="lightbox-next-btn" type="button" aria-label="Foto successiva" class="absolute right-1 sm:right-3 z-10 min-h-[44px] min-w-[44px] rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition backdrop-blur-sm cursor-pointer">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="w-full max-w-2xl bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl px-5 py-3.5 text-cream flex items-center justify-between gap-4">
+      <div class="min-w-0">
+        <p id="lightbox-caption" class="font-serif text-base sm:text-lg font-medium leading-snug"></p>
+        <p id="lightbox-meta" class="text-xs text-cream/75 mt-0.5"></p>
+      </div>
+      <button id="lightbox-like-btn" type="button" class="min-h-[44px] shrink-0 px-4 rounded-full bg-white/15 hover:bg-white/25 inline-flex items-center gap-2 font-semibold text-sm transition cursor-pointer">
+        <svg id="lightbox-heart-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+        </svg>
+        <span id="lightbox-like-count">0</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODALE CONFERMA ELIMINAZIONE ==================== -->
+  <div id="confirm-delete-modal" class="modal-backdrop fixed inset-0 z-[60] bg-espresso/65 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="modal-panel w-full max-w-sm bg-cream rounded-3xl p-6 shadow-2xl border border-white text-center">
+      <h4 class="font-serif text-xl font-semibold text-espresso mb-2">Rimuovere questa foto?</h4>
+      <p id="confirm-delete-desc" class="text-sm text-espresso-soft mb-6">L'immagine sarà rimossa dalla cornice e potrai inserirne un'altra quando vuoi.</p>
+      <div class="flex items-center gap-3">
+        <button id="cancel-delete-btn" type="button" class="flex-1 min-h-[44px] rounded-full bg-white border border-terracotta/20 text-espresso font-semibold text-sm cursor-pointer">Annulla</button>
+        <button id="confirm-delete-btn" type="button" class="flex-1 min-h-[44px] rounded-full bg-terracotta text-white font-semibold text-sm hover:bg-terracotta-dark transition cursor-pointer">Rimuovi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODALE: INFO CLOUD & BACKUP ==================== -->
+  <div id="cloud-info-modal" class="modal-backdrop fixed inset-0 z-[65] bg-espresso/65 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true">
+    <div class="modal-panel w-full sm:max-w-xl bg-cream rounded-t-3xl sm:rounded-3xl shadow-2xl border border-white max-h-[90dvh] overflow-y-auto">
+      <div class="sticky top-0 bg-cream/95 backdrop-blur-md px-6 pt-5 pb-4 border-b border-terracotta/10 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-xl sm:text-2xl font-semibold text-espresso">Info Cloud &amp; Backup</h3>
+          <p class="text-xs text-espresso-soft mt-0.5">Stato reale della sincronizzazione e strumenti di salvataggio</p>
+        </div>
+        <button id="close-cloud-info-btn" type="button" aria-label="Chiudi" class="min-h-[44px] min-w-[44px] rounded-full hover:bg-terracotta/10 flex items-center justify-center text-espresso-soft cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 text-sm">
+        <!-- Box stato attuale -->
+        <div id="cloud-status-box" class="rounded-2xl p-4 border bg-amberwarm/10 border-amberwarm/35">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span id="cloud-box-title" class="font-semibold text-espresso">Connessione in corso...</span>
+            <button id="modal-retry-cloud-btn" type="button" class="min-h-[34px] px-3 rounded-full bg-white border border-terracotta/20 text-xs font-semibold text-espresso hover:bg-sand transition cursor-pointer">
+              Riprova connessione
+            </button>
+          </div>
+          <p id="cloud-box-detail" class="text-xs text-espresso-soft leading-relaxed"></p>
+          <p id="cloud-box-error" class="hidden mt-2 text-[11px] font-mono bg-white/80 rounded-lg p-2 text-terracotta-dark break-words"></p>
+        </div>
+
+        <!-- Sincronizza foto locali pendenti -->
+        <div id="sync-pending-box" class="hidden rounded-2xl p-4 border border-terracotta/25 bg-white/85 flex items-center justify-between gap-3">
+          <div>
+            <p class="font-semibold text-espresso text-xs sm:text-sm">Foto salvate solo in locale</p>
+            <p id="sync-pending-count" class="text-xs text-espresso-soft mt-0.5"></p>
+          </div>
+          <button id="push-local-to-cloud-btn" type="button" class="min-h-[40px] px-4 rounded-full bg-terracotta text-white text-xs font-semibold hover:bg-terracotta-dark transition cursor-pointer shrink-0">
+            Invia al cloud
+          </button>
+        </div>
+
+        <!-- Backup JSON -->
+        <div class="rounded-2xl p-4 bg-white/80 border border-terracotta/15 space-y-3">
+          <h4 class="font-semibold text-espresso">Backup &amp; Ripristino (JSON)</h4>
+          <p class="text-xs text-espresso-soft">Puoi esportare tutte le foto salvate in un file JSON sul tuo telefono e importarle su un altro dispositivo in qualsiasi momento.</p>
+          <div class="flex flex-wrap gap-2">
+            <button id="export-json-btn" type="button" class="min-h-[42px] px-4 rounded-full bg-espresso text-cream text-xs font-semibold hover:opacity-90 transition cursor-pointer">
+              Esporta backup JSON
+            </button>
+            <button id="import-json-btn" type="button" class="min-h-[42px] px-4 rounded-full bg-white border border-terracotta/25 text-espresso text-xs font-semibold hover:bg-sand transition cursor-pointer">
+              Importa backup JSON
+            </button>
+            <input id="import-json-input" type="file" accept="application/json,.json" class="sr-only" />
+          </div>
+        </div>
+
+        <!-- Configurazione Firebase esterna opzionale -->
+        <div class="rounded-2xl p-4 bg-white/80 border border-terracotta/15 space-y-3">
+          <h4 class="font-semibold text-espresso">Configurazione Firebase Personale (Opzionale)</h4>
+          <p class="text-xs text-espresso-soft leading-relaxed">
+            Se pubblichi questo file HTML su Netlify, Vercel o GitHub Pages, incolla qui l'oggetto JSON <code>firebaseConfig</code> del tuo progetto Firebase per abilitare la condivisione permanente tra tutti i telefoni.
+          </p>
+          <textarea
+            id="custom-firebase-textarea"
+            rows="4"
+            placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'
+            class="w-full p-3 rounded-xl bg-cream border border-terracotta/20 text-xs font-mono text-espresso focus:outline-none focus:ring-2 focus:ring-terracotta/30"
+          ></textarea>
+          <div class="flex flex-wrap gap-2">
+            <button id="save-custom-firebase-btn" type="button" class="min-h-[40px] px-4 rounded-full bg-sage text-white text-xs font-semibold hover:opacity-90 transition cursor-pointer">
+              Salva e connetti Firebase
+            </button>
+            <button id="clear-custom-firebase-btn" type="button" class="min-h-[40px] px-4 rounded-full bg-white border border-terracotta/20 text-espresso-soft text-xs font-semibold hover:bg-sand transition cursor-pointer">
+              Rimuovi config custom
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] pointer-events-none opacity-0 translate-y-4 transition-all duration-300 max-w-[92vw]">
+    <div id="toast-inner" class="px-5 py-3 rounded-full bg-espresso text-cream text-xs sm:text-sm font-medium shadow-xl text-center">
+      <span id="toast-msg"></span>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPT PRINCIPALE + FIREBASE + INDEXEDDB ==================== -->
+  <script type="module">
+    import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      deleteDoc,
+      onSnapshot,
+      increment
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. LE 7 CORNICI POLAROID PREIMPOSTATE (SENZA URL ROTTI O IMMAGINI FAKE)
+    // =========================================================================
+    const PRESET_SLOTS = [
+      {
+        id: 'slot_1',
+        title: 'Sulle spalle allo specchio',
+        category: 'Momenti buffi',
+        orientation: 'portrait',
+        note: 'Lo specchio con cornice bianca e il sorriso enorme',
+        bg: 'from-[#F9E8DE] to-[#F2D5C4]',
+        icon: '🪞',
+        order: 1,
+      },
+      {
+        id: 'slot_2',
+        title: 'Selfie con i cappellini',
+        category: 'Momenti buffi',
+        orientation: 'portrait',
+        note: 'Cappellino rosso e sorrisone complice',
+        bg: 'from-[#FCEFD9] to-[#F4DFBA]',
+        icon: '🧢',
+        order: 2,
+      },
+      {
+        id: 'slot_3',
+        title: 'Allo specchio di Hello Kitty',
+        category: 'Momenti buffi',
+        orientation: 'portrait',
+        note: 'Felpa Stitch, pollice in su e linguaccia',
+        bg: 'from-[#FBE6EC] to-[#F3D1DC]',
+        icon: '🎀',
+        order: 3,
+      },
+      {
+        id: 'slot_4',
+        title: 'La torta dei 11 anni in giardino',
+        category: 'Feste',
+        orientation: 'portrait',
+        note: 'Torta margherita al tramonto tutti insieme',
+        bg: 'from-[#E9F2E8] to-[#D6E5D4]',
+        icon: '🎂',
+        order: 4,
+      },
+      {
+        id: 'slot_5',
+        title: 'Tutti sul divano',
+        category: 'Famiglia',
+        orientation: 'landscape',
+        note: 'Relax serale sul divano di casa',
+        bg: 'from-[#EAEFF4] to-[#D6DFE8]',
+        icon: '🛋️',
+        order: 5,
+      },
+      {
+        id: 'slot_6',
+        title: 'Linguacce sul letto',
+        category: 'Momenti buffi',
+        orientation: 'landscape',
+        note: 'Tutti sul letto tra risate e segno della pace',
+        bg: 'from-[#F5EBFA] to-[#E6D5F0]',
+        icon: '😜',
+        order: 6,
+      },
+      {
+        id: 'slot_7',
+        title: 'Festa col nonno e la crostata',
+        category: 'Feste',
+        orientation: 'portrait',
+        note: 'Intorno alla crostata 78 tra piatti decorati e maglioni rossi',
+        bg: 'from-[#FBE5E1] to-[#F0CCC5]',
+        icon: '🥧',
+        order: 7,
+      },
+    ];
+
+    const $ = (id) => document.getElementById(id);
+
+    // =========================================================================
+    // 2. INDEXEDDB PER PERSISTENZA OFFLINE / FALLBACK LOCALE (NO localStorage Base64!)
+    // =========================================================================
+    const IDB_NAME = 'family_album_db';
+    const IDB_STORE = 'photos';
+    let idbInstance = null;
+
+    function openIDB() {
+      return new Promise((resolve, reject) => {
+        if (idbInstance) return resolve(idbInstance);
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => {
+          idbInstance = req.result;
+          resolve(idbInstance);
+        };
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function idbGetAll() {
+      try {
+        const db = await openIDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+      } catch {
+        return [];
+      }
+    }
+
+    async function idbPut(photoObj) {
+      const db = await openIDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(photoObj);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function idbDelete(id) {
+      const db = await openIDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).delete(id);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    // =========================================================================
+    // 3. STATO APPLICAZIONE & FIREBASE
+    // =========================================================================
+    let firebaseApp = null;
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let unsubscribeSnapshot = null;
+    let isUsingCustomConfig = false;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'famiglia-gallery';
+
+    let cloudReady = false;
+    let lastCloudError = '';
+    let cloudRecords = new Map(); // id -> record da Firestore
+    let localRecords = new Map(); // id -> record in IndexedDB
+
+    let localLikedSet = new Set();
+    try {
+      localLikedSet = new Set(JSON.parse(localStorage.getItem('fam_liked_ids_v2') || '[]'));
+    } catch {}
+
+    let activeFilter = 'Tutte';
+    let searchQuery = '';
+    let currentLightboxIndex = 0;
+    let lightboxItems = [];
+    let pendingSlotId = null;
+    let pendingDeleteId = null;
+    let modalCompressedResult = null;
+
+    function getPhotosCollectionRef() {
+      if (isUsingCustomConfig) {
+        return collection(db, 'family_photos');
+      }
+      return collection(db, 'artifacts', appId, 'public', 'data', 'family_photos');
+    }
+
+    function getPhotoDocRef(id) {
+      if (isUsingCustomConfig) {
+        return doc(db, 'family_photos', id);
+      }
+      return doc(db, 'artifacts', appId, 'public', 'data', 'family_photos', id);
+    }
+
+    // Unisce cloud + locale dando priorità al cloud
+    function getMergedRecordsMap() {
+      const merged = new Map();
+      for (const [id, rec] of localRecords.entries()) {
+        merged.set(id, { ...rec, source: 'local' });
+      }
+      for (const [id, rec] of cloudRecords.entries()) {
+        merged.set(id, { ...rec, source: 'cloud' });
+      }
+      return merged;
+    }
+
+    function setSyncUI(state, label, detail = '', errText = '') {
+      const dot = $('sync-dot');
+      const heroDot = $('hero-sync-indicator');
+      const heroStatusDot = $('hero-status-dot');
+      const text = $('sync-text');
+      const heroLabel = $('hero-sync-label');
+      const btn = $('sync-status-btn');
+      const banner = $('local-mode-banner');
+      const bannerReason = $('local-banner-reason');
+      const box = $('cloud-status-box');
+      const boxTitle = $('cloud-box-title');
+      const boxDetail = $('cloud-box-detail');
+      const boxErr = $('cloud-box-error');
+
+      lastCloudError = errText;
+
+      if (state === 'cloud') {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-sage shrink-0';
+        heroDot.className = 'w-2 h-2 rounded-full bg-sage';
+        heroStatusDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-sage';
+        btn.className = 'min-h-[40px] px-3.5 py-1.5 rounded-full bg-sage/15 border border-sage/35 text-espresso text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition hover:brightness-95 cursor-pointer';
+        text.textContent = 'Cloud attivo — sincronizzato tra telefoni';
+        heroLabel.textContent = 'Cloud attivo — sincronizzato tra telefoni';
+        banner.classList.add('hidden');
+        box.className = 'rounded-2xl p-4 border bg-sage/10 border-sage/35';
+        boxTitle.textContent = 'Cloud attivo e sincronizzato';
+        boxDetail.textContent = detail || 'Ogni foto caricata viene salvata su Firebase Firestore e appare in tempo reale su tutti i dispositivi collegati.';
+        boxErr.classList.add('hidden');
+      } else if (state === 'connecting') {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amberwarm animate-pulse shrink-0';
+        heroDot.className = 'w-2 h-2 rounded-full bg-amberwarm animate-pulse';
+        heroStatusDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-amberwarm';
+        btn.className = 'min-h-[40px] px-3.5 py-1.5 rounded-full bg-amberwarm/15 border border-amberwarm/35 text-espresso text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition cursor-pointer';
+        text.textContent = 'Connessione al cloud...';
+        heroLabel.textContent = 'Connessione al cloud...';
+        box.className = 'rounded-2xl p-4 border bg-amberwarm/10 border-amberwarm/35';
+        boxTitle.textContent = 'Connessione al cloud in corso...';
+        boxDetail.textContent = 'Stiamo collegando l’album condiviso Firebase.';
+        boxErr.classList.add('hidden');
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-terracotta shrink-0';
+        heroDot.className = 'w-2 h-2 rounded-full bg-terracotta';
+        heroStatusDot.className = 'relative inline-flex rounded-full h-2.5 w-2.5 bg-terracotta';
+        btn.className = 'min-h-[40px] px-3.5 py-1.5 rounded-full bg-terracotta/15 border border-terracotta/35 text-terracotta-dark text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition hover:brightness-95 cursor-pointer';
+        text.textContent = 'Modalità locale (non condiviso)';
+        heroLabel.textContent = 'Modalità locale (non condiviso)';
+        banner.classList.remove('hidden');
+        bannerReason.textContent = detail || 'Le foto restano salvate su questo dispositivo tramite IndexedDB.';
+        box.className = 'rounded-2xl p-4 border bg-terracotta/10 border-terracotta/30';
+        boxTitle.textContent = 'Modalità locale (non condiviso)';
+        boxDetail.textContent = detail || 'Non è stato possibile connettersi a Firebase. Le foto caricate restano comunque salvate in sicurezza in questo browser tramite IndexedDB e puoi esportarle in JSON o configurare Firebase qui sotto.';
+        if (errText) {
+          boxErr.textContent = errText;
+          boxErr.classList.remove('hidden');
+        } else {
+          boxErr.classList.add('hidden');
+        }
+      }
+      updatePendingLocalUI();
+    }
+
+    function updatePendingLocalUI() {
+      const pending = [];
+      for (const [id, rec] of localRecords.entries()) {
+        if (!cloudRecords.has(id)) pending.push(rec);
+      }
+      const box = $('sync-pending-box');
+      if (pending.length > 0 && cloudReady) {
+        box.classList.remove('hidden');
+        $('sync-pending-count').textContent = `${pending.length} foto da inviare al cloud condiviso.`;
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 4. INIZIALIZZAZIONE FIREBASE (AUTENTICAZIONE PRIMA DI QUALSIASI QUERY)
+    // =========================================================================
+    function resolveFirebaseConfig() {
+      // 1) Config custom salvata dall'utente per hosting esterno
+      try {
+        const customRaw = localStorage.getItem('custom_firebase_config');
+        if (customRaw) {
+          const parsed = JSON.parse(customRaw);
+          if (parsed && parsed.apiKey && parsed.projectId) {
+            isUsingCustomConfig = true;
+            return parsed;
+          }
+        }
+      } catch {}
+
+      // 2) Config iniettata dall'ambiente
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        isUsingCustomConfig = false;
+        return typeof __firebase_config === 'string'
+          ? JSON.parse(__firebase_config)
+          : __firebase_config;
+      }
+
+      isUsingCustomConfig = false;
+      return null;
+    }
+
+    async function initFirebase() {
+      setSyncUI('connecting');
+      cloudReady = false;
+
+      if (unsubscribeSnapshot) {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
+      }
+
+      const config = resolveFirebaseConfig();
+      if (!config) {
+        setSyncUI(
+          'local',
+          'Modalità locale (non condiviso)',
+          'Configurazione Firebase non rilevata in questo ambiente. Puoi usarla in locale con IndexedDB oppure incollare il tuo firebaseConfig in "Info Cloud".'
+        );
+        return;
+      }
+
+      try {
+        // Pulisce eventuale app precedente se l'utente cambia config custom
+        if (getApps().length > 0) {
+          for (const a of getApps()) {
+            await deleteApp(a);
+          }
+        }
+
+        firebaseApp = initializeApp(config);
+        auth = getAuth(firebaseApp);
+        db = getFirestore(firebaseApp);
+
+        // Auth PRIMA di leggere/scrivere su Firestore
+        if (!isUsingCustomConfig && typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        currentUser = auth.currentUser;
+        if (!currentUser) {
+          throw new Error('Autenticazione anonima non riuscita.');
+        }
+
+        // Sottoscrizione in tempo reale ordinata lato client (zero indici compositi richiesti)
+        const colRef = getPhotosCollectionRef();
+        unsubscribeSnapshot = onSnapshot(
+          colRef,
+          (snapshot) => {
+            const nextMap = new Map();
+            snapshot.forEach((docSnap) => {
+              const data = docSnap.data();
+              if (data && data.imageData) {
+                nextMap.set(docSnap.id, { id: docSnap.id, ...data });
+              }
+            });
+            cloudRecords = nextMap;
+            cloudReady = true;
+            setSyncUI('cloud', 'Cloud attivo — sincronizzato tra telefoni');
+            renderAll();
+          },
+          (err) => {
+            cloudReady = false;
+            const msg = `${err.code || 'firestore-error'}: ${err.message || 'Errore di lettura Firestore'}`;
+            setSyncUI(
+              'local',
+              'Modalità locale (non condiviso)',
+              'Errore di sincronizzazione Firestore. Verifica le regole di sicurezza del database o riprova.',
+              msg
+            );
+          }
+        );
+      } catch (err) {
+        cloudReady = false;
+        const msg = `${err.code || 'auth-error'}: ${err.message || String(err)}`;
+        setSyncUI(
+          'local',
+          'Modalità locale (non condiviso)',
+          'Impossibile connettersi a Firebase Auth/Firestore. Controlla la rete o la configurazione.',
+          msg
+        );
+      }
+    }
+
+    // =========================================================================
+    // 5. COMPRESSIONE ADATTIVA SU <canvas> (SOLO FILE LOCALI, SEMPRE < 450 KB)
+    // =========================================================================
+    function byteSizeOfDataUrl(dataUrl) {
+      return Math.ceil((dataUrl.length * 3) / 4);
+    }
+
+    function compressImageAdaptive(file) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith('image/')) {
+          return reject(new Error('Il file selezionato non è un’immagine valida.'));
+        }
+        const objectUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onerror = () => {
+          URL.revokeObjectURL(objectUrl);
+          reject(new Error('Impossibile leggere questa immagine.'));
+        };
+        img.onload = () => {
+          URL.revokeObjectURL(objectUrl);
+          const steps = [
+            { maxSide: 1024, quality: 0.78 },
+            { maxSide: 860, quality: 0.68 },
+            { maxSide: 720, quality: 0.56 },
+            { maxSide: 560, quality: 0.45 },
+            { maxSide: 440, quality: 0.38 },
+          ];
+
+          let finalDataUrl = '';
+          let finalW = img.naturalWidth;
+          let finalH = img.naturalHeight;
+          let finalBytes = 0;
+
+          for (const step of steps) {
+            let w = img.naturalWidth;
+            let h = img.naturalHeight;
+            if (w > step.maxSide || h > step.maxSide) {
+              if (w >= h) {
+                h = Math.round((h * step.maxSide) / w);
+                w = step.maxSide;
+              } else {
+                w = Math.round((w * step.maxSide) / h);
+                h = step.maxSide;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+
+            finalDataUrl = canvas.toDataURL('image/jpeg', step.quality);
+            finalW = w;
+            finalH = h;
+            finalBytes = byteSizeOfDataUrl(finalDataUrl);
+
+            if (finalBytes <= 420000) break;
+          }
+
+          resolve({
+            imageData: finalDataUrl,
+            width: finalW,
+            height: finalH,
+            bytes: finalBytes,
+            orientation: finalW >= finalH ? 'landscape' : 'portrait',
+          });
+        };
+        img.src = objectUrl;
+      });
+    }
+
+    // =========================================================================
+    // 6. SALVATAGGIO REALE (CLOUD FIRESTORE + FALLBACK INDEXEDDB ONESTO)
+    // =========================================================================
+    async function savePhotoRecord(record) {
+      // Salva sempre una copia locale sicura in IndexedDB
+      await idbPut({ ...record, source: 'local' });
+      localRecords.set(record.id, { ...record, source: 'local' });
+
+      if (cloudReady && db && currentUser) {
+        try {
+          await setDoc(getPhotoDocRef(record.id), {
+            ...record,
+            source: 'cloud',
+          });
+          cloudRecords.set(record.id, { ...record, source: 'cloud' });
+          renderAll();
+          fireConfetti();
+          showToast('Salvata sul cloud e visibile a tutta la famiglia!', 'success');
+          return { savedToCloud: true };
+        } catch (err) {
+          const code = err.code || 'errore-scrittura';
+          setSyncUI(
+            'local',
+            'Modalità locale (non condiviso)',
+            `Errore durante il salvataggio cloud (${code}). Foto salvata solo su questo telefono.`,
+            `${code}: ${err.message || ''}`
+          );
+          renderAll();
+          showToast(`Salvata solo su questo telefono — errore cloud: ${code}`, 'warning');
+          return { savedToCloud: false, error: code };
+        }
+      } else {
+        renderAll();
+        showToast('Salvata solo su questo telefono (modalità locale)', 'warning');
+        return { savedToCloud: false, error: 'offline' };
+      }
+    }
+
+    async function deletePhotoRecord(id) {
+      try {
+        await idbDelete(id);
+      } catch {}
+      localRecords.delete(id);
+
+      if (cloudReady && db && currentUser && cloudRecords.has(id)) {
+        try {
+          await deleteDoc(getPhotoDocRef(id));
+          cloudRecords.delete(id);
+          showToast('Foto rimossa dall’album condiviso', 'info');
+        } catch (err) {
+          showToast(`Rimossa solo localmente — errore cloud: ${err.code || 'errore'}`, 'warning');
+        }
+      } else {
+        cloudRecords.delete(id);
+        showToast('Foto rimossa da questo telefono', 'info');
+      }
+      renderAll();
+    }
+
+    // =========================================================================
+    // 7. RENDERING HERO POLAROID & GALLERIA
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function buildOrderedGalleryItems() {
+      const merged = getMergedRecordsMap();
+      const presetItems = PRESET_SLOTS.map((slot) => {
+        const rec = merged.get(slot.id);
+        return {
+          ...slot,
+          filled: !!rec,
+          record: rec || null,
+          isPreset: true,
+        };
+      });
+
+      const extraItems = [];
+      for (const [id, rec] of merged.entries()) {
+        if (!PRESET_SLOTS.some((s) => s.id === id)) {
+          extraItems.push({
+            id,
+            title: rec.title || 'Nuovo ricordo',
+            category: rec.category || 'Nuovi ricordi',
+            orientation: rec.orientation || 'portrait',
+            note: rec.note || '',
+            filled: true,
+            record: rec,
+            isPreset: false,
+            order: 1000,
+          });
+        }
+      }
+      extraItems.sort((a, b) => (b.record?.createdAt || 0) - (a.record?.createdAt || 0));
+
+      return [...presetItems, ...extraItems];
+    }
+
+    function renderHeroPolaroids() {
+      const container = $('hero-polaroids');
+      const items = buildOrderedGalleryItems().slice(0, 4);
+      const rots = ['-4deg', '3deg', '-2.5deg', '4deg'];
+      const durs = ['8.5s', '9.5s', '10.2s', '9s'];
+
+      container.innerHTML = items
+        .map((item, i) => {
+          const inner = item.filled
+            ? `<div class="aspect-[3/4] w-full overflow-hidden rounded-md bg-sand">
+                 <img src="${item.record.imageData}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover" />
+               </div>`
+            : `<div class="aspect-[3/4] w-full rounded-md bg-gradient-to-br ${item.bg || 'from-sand to-cream'} flex flex-col items-center justify-center p-2 text-center border border-terracotta/10">
+                 <span class="text-3xl mb-1">${item.icon || '📷'}</span>
+                 <span class="text-[10px] font-semibold uppercase tracking-wider text-espresso-soft/80">${escapeHtml(item.category)}</span>
+               </div>`;
+
+          return `
+            <button type="button" class="hero-polaroid w-full text-left cursor-pointer" style="--rot:${rots[i]}; --dur:${durs[i]};" data-hero-id="${item.id}">
+              ${inner}
+              <p class="mt-2 font-serif italic text-[11px] sm:text-xs text-espresso text-center truncate px-0.5">${escapeHtml(item.title)}</p>
+            </button>
+          `;
+        })
+        .join('');
+
+      container.querySelectorAll('[data-hero-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.heroId;
+          const all = buildOrderedGalleryItems();
+          const target = all.find((x) => x.id === id);
+          if (target && target.filled) {
+            lightboxItems = all.filter((x) => x.filled);
+            const idx = lightboxItems.findIndex((x) => x.id === id);
+            if (idx >= 0) openLightbox(idx);
+          } else {
+            triggerSlotUpload(id);
+          }
+        });
+      });
+    }
+
+    function renderGallery() {
+      const grid = $('gallery-grid');
+      const emptyState = $('empty-state');
+      const allItems = buildOrderedGalleryItems();
+      const filledPresetsCount = allItems.filter((x) => x.isPreset && x.filled).length;
+      const totalFilledCount = allItems.filter((x) => x.filled).length;
+      $('photo-counter').textContent = `${totalFilledCount} foto • ${filledPresetsCount}/7 cornici`;
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = allItems.filter((item) => {
+        const matchCat = activeFilter === 'Tutte' || item.category === activeFilter;
+        if (!matchCat) return false;
+        if (!q) return true;
+        return (
+          (item.title || '').toLowerCase().includes(q) ||
+          (item.note || '').toLowerCase().includes(q) ||
+          (item.record?.author || '').toLowerCase().includes(q) ||
+          (item.category || '').toLowerCase().includes(q)
+        );
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      const tilts = ['-1.2deg', '1.1deg', '-0.7deg', '1.3deg', '0.6deg', '-1deg'];
+
+      grid.innerHTML = filtered
+        .map((item, idx) => {
+          const aspectClass = item.orientation === 'landscape' ? 'aspect-[4/3]' : 'aspect-[3/4]';
+          const tilt = tilts[idx % tilts.length];
+
+          if (item.filled) {
+            const rec = item.record;
+            const likes = rec.likes || 0;
+            const isLiked = localLikedSet.has(item.id);
+            const syncBadge = rec.source === 'cloud'
+              ? '<span class="px-2 py-0.5 rounded-full bg-sage/90 text-white text-[10px] font-semibold">Cloud</span>'
+              : '<span class="px-2 py-0.5 rounded-full bg-amberwarm/95 text-white text-[10px] font-semibold">Solo locale</span>';
+
+            return `
+              <article class="polaroid-card reveal-photo flex flex-col cursor-pointer" style="--tilt:${tilt};" data-open-id="${item.id}">
+                <div class="relative w-full ${aspectClass} overflow-hidden rounded-lg bg-sand">
+                  <img src="${rec.imageData}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" />
+                  <div class="absolute top-2 left-2 right-2 flex items-center justify-between gap-1 pointer-events-none">
+                    <span class="px-2.5 py-0.5 rounded-full bg-cream/92 backdrop-blur-sm text-[10px] font-semibold text-espresso shadow-sm">${escapeHtml(item.category)}</span>
+                    ${syncBadge}
+                  </div>
+                </div>
+                <div class="pt-3 px-1 flex flex-col gap-1">
+                  <h3 class="font-serif italic text-[17px] font-semibold text-espresso leading-snug">${escapeHtml(item.title)}</h3>
+                  ${item.note ? `<p class="text-xs text-espresso-soft leading-relaxed">${escapeHtml(item.note)}</p>` : ''}
+                  <div class="flex items-center justify-between pt-2 mt-1 border-t border-terracotta/10">
+                    <span class="text-[11px] text-espresso-soft font-medium truncate">
+                      ${rec.author ? `Da ${escapeHtml(rec.author)}` : escapeHtml(item.category)}
+                    </span>
+                    <div class="flex items-center gap-1">
+                      <button type="button" class="replace-slot-btn min-h-[34px] px-2 rounded-full text-[11px] font-semibold text-espresso-soft hover:bg-sand transition cursor-pointer" data-replace-id="${item.id}" title="Sostituisci foto">
+                        Cambia
+                      </button>
+                      <button type="button" class="like-btn min-h-[34px] px-2.5 rounded-full inline-flex items-center gap-1 text-xs font-semibold transition cursor-pointer ${isLiked ? 'text-terracotta bg-terracotta/10' : 'text-espresso-soft hover:bg-sand'}" data-like-id="${item.id}" aria-label="Mi piace">
+                        <svg class="w-4 h-4" fill="${isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                        <span>${likes}</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `;
+          }
+
+          // Cornice Polaroid vuota elegante (zero URL rotti!)
+          return `
+            <article class="polaroid-card flex flex-col" style="--tilt:${tilt};" data-slot-id="${item.id}">
+              <button
+                type="button"
+                class="slot-upload-trigger relative w-full ${aspectClass} rounded-lg bg-gradient-to-br ${item.bg} border-2 border-dashed border-terracotta/30 hover:border-terracotta flex flex-col items-center justify-center p-5 text-center gap-2.5 transition cursor-pointer group"
+                data-slot-trigger="${item.id}"
+              >
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/80 text-[10px] font-semibold text-espresso-soft">
+                  ${escapeHtml(item.category)}
+                </span>
+                <div class="w-12 h-12 rounded-full bg-white/85 shadow-sm flex items-center justify-center text-2xl group-hover:scale-110 transition">
+                  ${item.icon}
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/95 text-terracotta font-semibold text-xs shadow-sm group-hover:bg-terracotta group-hover:text-white transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                  Tocca per inserire questa foto
+                </span>
+              </button>
+              <div class="pt-3 px-1">
+                <h3 class="font-serif italic text-[17px] font-semibold text-espresso leading-snug">${escapeHtml(item.title)}</h3>
+                <p class="text-xs text-espresso-soft mt-1 leading-relaxed">${escapeHtml(item.note)}</p>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      // Eventi: inserimento singolo slot
+      grid.querySelectorAll('[data-slot-trigger]').forEach((btn) => {
+        btn.addEventListener('click', () => triggerSlotUpload(btn.dataset.slotTrigger));
+      });
+      grid.querySelectorAll('[data-replace-id]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          triggerSlotUpload(btn.dataset.replaceId);
+        });
+      });
+      grid.querySelectorAll('[data-open-id]').forEach((card) => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.like-btn') || e.target.closest('.replace-slot-btn')) return;
+          const id = card.dataset.openId;
+          lightboxItems = buildOrderedGalleryItems().filter((x) => x.filled);
+          const idx = lightboxItems.findIndex((x) => x.id === id);
+          if (idx >= 0) openLightbox(idx);
+        });
+      });
+      grid.querySelectorAll('.like-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleLike(btn.dataset.likeId, btn);
+        });
+      });
+    }
+
+    function renderAll() {
+      renderHeroPolaroids();
+      renderGallery();
+      updatePendingLocalUI();
+    }
+
+    // =========================================================================
+    // 8. CARICAMENTO SINGOLO SLOT & BATCH MULTIPLO
+    // =========================================================================
+    function showGlobalProgress(text, percent) {
+      const box = $('global-progress');
+      box.classList.remove('hidden');
+      $('global-progress-text').textContent = text;
+      $('global-progress-bar').style.width = `${percent}%`;
+    }
+
+    function hideGlobalProgress() {
+      $('global-progress').classList.add('hidden');
+    }
+
+    function triggerSlotUpload(slotId) {
+      pendingSlotId = slotId;
+      $('slot-file-input').value = '';
+      $('slot-file-input').click();
+    }
+
+    $('slot-file-input').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file || !pendingSlotId) return;
+
+      const slotId = pendingSlotId;
+      pendingSlotId = null;
+
+      const preset = PRESET_SLOTS.find((s) => s.id === slotId);
+      const existing = getMergedRecordsMap().get(slotId);
+      const savedAuthor = (() => {
+        try { return localStorage.getItem('fam_author_name') || ''; } catch { return ''; }
+      })();
+
+      try {
+        showGlobalProgress('Ottimizzazione foto...', 35);
+        const compressed = await compressImageAdaptive(file);
+        showGlobalProgress(cloudReady ? 'Salvataggio sul cloud...' : 'Salvataggio locale...', 75);
+
+        await savePhotoRecord({
+          id: slotId,
+          title: preset?.title || existing?.title || 'Ricordo di famiglia',
+          category: preset?.category || existing?.category || 'Nuovi ricordi',
+          note: preset?.note || existing?.note || '',
+          author: savedAuthor || existing?.author || 'Famiglia',
+          imageData: compressed.imageData,
+          orientation: preset?.orientation || compressed.orientation,
+          width: compressed.width,
+          height: compressed.height,
+          likes: existing?.likes || 0,
+          createdAt: Date.now(),
+        });
+      } catch (err) {
+        showToast(err.message || 'Errore nel caricamento della foto', 'warning');
+      } finally {
+        hideGlobalProgress();
+      }
+    });
+
+    // Batch multiplo
+    $('batch-upload-btn').addEventListener('click', () => {
+      $('batch-file-input').value = '';
+      $('batch-file-input').click();
+    });
+
+    $('batch-file-input').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (files.length === 0) return;
+
+      const savedAuthor = (() => {
+        try { return localStorage.getItem('fam_author_name') || 'Famiglia'; } catch { return 'Famiglia'; }
+      })();
+
+      let cloudSuccessCount = 0;
+      let localOnlyCount = 0;
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const merged = getMergedRecordsMap();
+        const freeSlot = PRESET_SLOTS.find((s) => !merged.has(s.id));
+        const pct = Math.round(((i + 0.5) / files.length) * 100);
+        showGlobalProgress(`Ottimizzazione e salvataggio ${i + 1} di ${files.length}...`, pct);
+
+        try {
+          const compressed = await compressImageAdaptive(file);
+          const id = freeSlot ? freeSlot.id : `photo_${Date.now()}_${i}`;
+          const res = await savePhotoRecord({
+            id,
+            title: freeSlot ? freeSlot.title : `Ricordo #${i + 1}`,
+            category: freeSlot ? freeSlot.category : 'Nuovi ricordi',
+            note: freeSlot ? freeSlot.note : '',
+            author: savedAuthor,
+            imageData: compressed.imageData,
+            orientation: freeSlot ? freeSlot.orientation : compressed.orientation,
+            width: compressed.width,
+            height: compressed.height,
+            likes: 0,
+            createdAt: Date.now(),
+          });
+          if (res.savedToCloud) cloudSuccessCount++;
+          else localOnlyCount++;
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      hideGlobalProgress();
+      if (cloudSuccessCount > 0 && localOnlyCount === 0) {
+        showToast(`${cloudSuccessCount} foto salvate sul cloud!`, 'success');
+      } else {
+        showToast(`${cloudSuccessCount} sul cloud, ${localOnlyCount} solo su questo telefono`, 'warning');
+      }
+    });
+
+    // =========================================================================
+    // 9. MODALE "+ AGGIUNGI NUOVO RICORDO"
+    // =========================================================================
+    function openUploadModal() {
+      $('upload-error').classList.add('hidden');
+      $('compression-info').classList.add('hidden');
+      try {
+        const saved = localStorage.getItem('fam_author_name');
+        if (saved && !$('author-input').value) $('author-input').value = saved;
+      } catch {}
+      $('upload-modal').classList.add('open');
+    }
+
+    function closeUploadModal() {
+      $('upload-modal').classList.remove('open');
+    }
+
+    $('hero-add-btn').addEventListener('click', openUploadModal);
+    $('open-upload-btn').addEventListener('click', openUploadModal);
+    $('fab-upload-btn').addEventListener('click', openUploadModal);
+    $('close-upload-modal').addEventListener('click', closeUploadModal);
+    $('upload-modal').addEventListener('click', (e) => {
+      if (e.target === $('upload-modal')) closeUploadModal();
+    });
+
+    $('dropzone').addEventListener('click', () => $('modal-photo-input').click());
+    $('modal-photo-input').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      $('upload-error').classList.add('hidden');
+      try {
+        modalCompressedResult = await compressImageAdaptive(file);
+        $('upload-preview').src = modalCompressedResult.imageData;
+        $('upload-preview').classList.remove('hidden');
+        $('dropzone-placeholder').classList.add('hidden');
+        const kb = Math.round(modalCompressedResult.bytes / 1024);
+        $('compression-info').textContent = `Foto ottimizzata: ${modalCompressedResult.width}×${modalCompressedResult.height}px (${kb} KB)`;
+        $('compression-info').classList.remove('hidden');
+      } catch (err) {
+        $('upload-error').textContent = err.message;
+        $('upload-error').classList.remove('hidden');
+      }
+    });
+
+    $('upload-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!modalCompressedResult) {
+        $('upload-error').textContent = 'Seleziona prima una foto.';
+        $('upload-error').classList.remove('hidden');
+        return;
+      }
+      const title = $('caption-input').value.trim();
+      const author = $('author-input').value.trim() || 'Famiglia';
+      const category = document.querySelector('input[name="category"]:checked')?.value || 'Nuovi ricordi';
+      const note = $('note-input').value.trim();
+
+      try {
+        localStorage.setItem('fam_author_name', author);
+      } catch {}
+
+      const btn = $('submit-upload-btn');
+      btn.disabled = true;
+      $('upload-spinner').classList.remove('hidden');
+      $('submit-upload-label').textContent = cloudReady ? 'Salvataggio sul cloud...' : 'Salvataggio locale...';
+
+      try {
+        await savePhotoRecord({
+          id: `photo_${Date.now()}`,
+          title,
+          author,
+          category,
+          note,
+          imageData: modalCompressedResult.imageData,
+          orientation: modalCompressedResult.orientation,
+          width: modalCompressedResult.width,
+          height: modalCompressedResult.height,
+          likes: 0,
+          createdAt: Date.now(),
+        });
+        modalCompressedResult = null;
+        $('upload-form').reset();
+        $('upload-preview').classList.add('hidden');
+        $('dropzone-placeholder').classList.remove('hidden');
+        $('compression-info').classList.add('hidden');
+        closeUploadModal();
+      } finally {
+        btn.disabled = false;
+        $('upload-spinner').classList.add('hidden');
+        $('submit-upload-label').textContent = "Salva nell'Album";
+      }
+    });
+
+    // =========================================================================
+    // 10. MI PIACE, FILTRI & RICERCA
+    // =========================================================================
+    async function toggleLike(id, btnEl) {
+      const liked = localLikedSet.has(id);
+      const delta = liked ? -1 : 1;
+      if (liked) localLikedSet.delete(id);
+      else localLikedSet.add(id);
+      try {
+        localStorage.setItem('fam_liked_ids_v2', JSON.stringify([...localLikedSet]));
+      } catch {}
+
+      const localRec = localRecords.get(id);
+      if (localRec) {
+        localRec.likes = Math.max(0, (localRec.likes || 0) + delta);
+        await idbPut(localRec).catch(() => {});
+      }
+      const cloudRec = cloudRecords.get(id);
+      if (cloudRec) {
+        cloudRec.likes = Math.max(0, (cloudRec.likes || 0) + delta);
+      }
+
+      if (btnEl) {
+        const svg = btnEl.querySelector('svg');
+        if (svg) {
+          svg.classList.remove('heart-pop');
+          void svg.offsetWidth;
+          svg.classList.add('heart-pop');
+        }
+      }
+
+      renderGallery();
+      if ($('lightbox-modal').classList.contains('open')) updateLightboxContent();
+
+      if (cloudReady && db && currentUser && cloudRecords.has(id)) {
+        try {
+          await setDoc(getPhotoDocRef(id), { likes: increment(delta) }, { merge: true });
+        } catch {}
+      }
+    }
+
+    document.querySelectorAll('.filter-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        activeFilter = pill.dataset.filter;
+        document.querySelectorAll('.filter-pill').forEach((p) => {
+          p.className = p.dataset.filter === activeFilter
+            ? 'filter-pill min-h-[38px] shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-espresso text-cream shadow-sm'
+            : 'filter-pill min-h-[38px] shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-white/80 text-espresso-soft hover:bg-white border border-terracotta/15';
+        });
+        renderGallery();
+      });
+    });
+
+    $('search-input').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderGallery();
+    });
+
+    $('empty-reset-btn').addEventListener('click', () => {
+      activeFilter = 'Tutte';
+      searchQuery = '';
+      $('search-input').value = '';
+      document.querySelector('[data-filter="Tutte"]').click();
+    });
+
+    // =========================================================================
+    // 11. LIGHTBOX A SCHERMO INTERO
+    // =========================================================================
+    function openLightbox(idx) {
+      currentLightboxIndex = idx;
+      updateLightboxContent();
+      $('lightbox-modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      $('lightbox-modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function updateLightboxContent() {
+      const item = lightboxItems[currentLightboxIndex];
+      if (!item || !item.record) return;
+      $('lightbox-img').src = item.record.imageData;
+      $('lightbox-img').alt = item.title;
+      $('lightbox-counter').textContent = `${currentLightboxIndex + 1} / ${lightboxItems.length}`;
+      $('lightbox-caption').textContent = item.title;
+      $('lightbox-meta').textContent = `${item.category}${item.record.author ? ` • Da ${item.record.author}` : ''}${item.note ? ` • ${item.note}` : ''}`;
+
+      const liked = localLikedSet.has(item.id);
+      $('lightbox-like-count').textContent = item.record.likes || 0;
+      const icon = $('lightbox-heart-icon');
+      icon.setAttribute('fill', liked ? 'currentColor' : 'none');
+      icon.classList.toggle('text-terracotta', liked);
+    }
+
+    function stepLightbox(dir) {
+      if (lightboxItems.length === 0) return;
+      currentLightboxIndex = (currentLightboxIndex + dir + lightboxItems.length) % lightboxItems.length;
+      updateLightboxContent();
+    }
+
+    $('lightbox-close-btn').addEventListener('click', closeLightbox);
+    $('lightbox-modal').addEventListener('click', (e) => {
+      if (e.target === $('lightbox-modal') || e.target === $('lightbox-stage')) closeLightbox();
+    });
+    $('lightbox-prev-btn').addEventListener('click', () => stepLightbox(-1));
+    $('lightbox-next-btn').addEventListener('click', () => stepLightbox(1));
+    $('lightbox-like-btn').addEventListener('click', () => {
+      const item = lightboxItems[currentLightboxIndex];
+      if (item) toggleLike(item.id, $('lightbox-like-btn'));
+    });
+    $('lightbox-replace-btn').addEventListener('click', () => {
+      const item = lightboxItems[currentLightboxIndex];
+      if (!item) return;
+      closeLightbox();
+      triggerSlotUpload(item.id);
+    });
+    $('lightbox-download-btn').addEventListener('click', () => {
+      const item = lightboxItems[currentLightboxIndex];
+      if (!item || !item.record) return;
+      const a = document.createElement('a');
+      a.href = item.record.imageData;
+      a.download = `${item.id}.jpg`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('Download avviato', 'info');
+    });
+    $('lightbox-delete-btn').addEventListener('click', () => {
+      const item = lightboxItems[currentLightboxIndex];
+      if (!item) return;
+      pendingDeleteId = item.id;
+      $('confirm-delete-modal').classList.add('open');
+    });
+    $('cancel-delete-btn').addEventListener('click', () => {
+      pendingDeleteId = null;
+      $('confirm-delete-modal').classList.remove('open');
+    });
+    $('confirm-delete-btn').addEventListener('click', async () => {
+      const id = pendingDeleteId;
+      pendingDeleteId = null;
+      $('confirm-delete-modal').classList.remove('open');
+      if (!id) return;
+      closeLightbox();
+      await deletePhotoRecord(id);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (!$('lightbox-modal').classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+      if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+
+    let touchX = 0;
+    $('lightbox-stage').addEventListener('touchstart', (e) => { touchX = e.changedTouches[0].screenX; }, { passive: true });
+    $('lightbox-stage').addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchX;
+      if (Math.abs(dx) > 48) stepLightbox(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    // =========================================================================
+    // 12. MODALE INFO CLOUD, BACKUP JSON & CONFIG FIREBASE CUSTOM
+    // =========================================================================
+    function openCloudInfo() {
+      try {
+        $('custom-firebase-textarea').value = localStorage.getItem('custom_firebase_config') || '';
+      } catch {}
+      updatePendingLocalUI();
+      $('cloud-info-modal').classList.add('open');
+    }
+    function closeCloudInfo() {
+      $('cloud-info-modal').classList.remove('open');
+    }
+
+    $('sync-status-btn').addEventListener('click', openCloudInfo);
+    $('open-cloud-info-btn').addEventListener('click', openCloudInfo);
+    $('hero-sync-pill').addEventListener('click', openCloudInfo);
+    $('banner-info-btn').addEventListener('click', openCloudInfo);
+    $('close-cloud-info-btn').addEventListener('click', closeCloudInfo);
+    $('cloud-info-modal').addEventListener('click', (e) => {
+      if (e.target === $('cloud-info-modal')) closeCloudInfo();
+    });
+
+    $('banner-retry-btn').addEventListener('click', initFirebase);
+    $('modal-retry-cloud-btn').addEventListener('click', initFirebase);
+
+    $('push-local-to-cloud-btn').addEventListener('click', async () => {
+      if (!cloudReady) {
+        showToast('Cloud non connesso', 'warning');
+        return;
+      }
+      const pending = [];
+      for (const [id, rec] of localRecords.entries()) {
+        if (!cloudRecords.has(id)) pending.push(rec);
+      }
+      let ok = 0;
+      for (const rec of pending) {
+        try {
+          await setDoc(getPhotoDocRef(rec.id), { ...rec, source: 'cloud' });
+          cloudRecords.set(rec.id, { ...rec, source: 'cloud' });
+          ok++;
+        } catch (err) {
+          showToast(`Errore invio cloud: ${err.code || 'errore'}`, 'warning');
+        }
+      }
+      if (ok > 0) {
+        showToast(`${ok} foto inviate al cloud!`, 'success');
+        fireConfetti();
+        renderAll();
+      }
+    });
+
+    $('export-json-btn').addEventListener('click', () => {
+      const data = Array.from(getMergedRecordsMap().values());
+      const blob = new Blob([JSON.stringify({ app: 'La Nostra Grandissima Famiglia', exportedAt: Date.now(), photos: data }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `backup-famiglia-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON esportato!', 'success');
+    });
+
+    $('import-json-btn').addEventListener('click', () => $('import-json-input').click());
+    $('import-json-input').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        const list = Array.isArray(parsed.photos) ? parsed.photos : (Array.isArray(parsed) ? parsed : []);
+        for (const rec of list) {
+          if (rec && rec.id && rec.imageData) {
+            await savePhotoRecord(rec);
+          }
+        }
+        showToast(`Importate ${list.length} foto dal backup!`, 'success');
+      } catch {
+        showToast('File JSON non valido', 'warning');
+      }
+    });
+
+    $('save-custom-firebase-btn').addEventListener('click', () => {
+      const raw = $('custom-firebase-textarea').value.trim();
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed.apiKey || !parsed.projectId) {
+          showToast('Inserisci almeno apiKey e projectId', 'warning');
+          return;
+        }
+        localStorage.setItem('custom_firebase_config', JSON.stringify(parsed));
+        showToast('Configurazione salvata, connessione in corso...', 'info');
+        initFirebase();
+      } catch {
+        showToast('JSON non valido: controlla parentesi e virgolette', 'warning');
+      }
+    });
+
+    $('clear-custom-firebase-btn').addEventListener('click', () => {
+      localStorage.removeItem('custom_firebase_config');
+      $('custom-firebase-textarea').value = '';
+      showToast('Configurazione custom rimossa', 'info');
+      initFirebase();
+    });
+
+    // =========================================================================
+    // 13. TOAST, BOKEH & CORIANDOLI
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg, type = 'info') {
+      const el = $('toast');
+      const inner = $('toast-inner');
+      $('toast-msg').textContent = msg;
+      inner.className = type === 'success'
+        ? 'px-5 py-3 rounded-full bg-sage text-white text-xs sm:text-sm font-medium shadow-xl text-center'
+        : type === 'warning'
+        ? 'px-5 py-3 rounded-full bg-amberwarm text-white text-xs sm:text-sm font-medium shadow-xl text-center'
+        : 'px-5 py-3 rounded-full bg-espresso text-cream text-xs sm:text-sm font-medium shadow-xl text-center';
+      el.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('opacity-0', 'translate-y-4'), 3400);
+    }
+
+    function initBokeh() {
+      const canvas = $('bokeh-canvas');
+      const ctx = canvas.getContext('2d');
+      let w, h;
+      const particles = [];
+      const colors = ['rgba(217,147,61,', 'rgba(200,90,58,', 'rgba(255,248,236,', 'rgba(74,107,87,'];
+
+      const resize = () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      };
+      resize();
+      window.addEventListener('resize', resize);
+
+      const count = window.innerWidth < 640 ? 16 : 26;
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 12 + Math.random() * 26,
+          vx: (Math.random() - 0.5) * 0.2,
+          vy: -0.14 - Math.random() * 0.2,
+          alpha: 0.08 + Math.random() * 0.14,
+          color: colors[i % colors.length],
+        });
+      }
+
+      const tick = () => {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y + p.r < 0) { p.y = h + p.r; p.x = Math.random() * w; }
+          if (p.x < -p.r) p.x = w + p.r;
+          if (p.x > w + p.r) p.x = -p.r;
+          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+          g.addColorStop(0, `${p.color}${p.alpha})`);
+          g.addColorStop(1, `${p.color}0)`);
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      };
+      tick();
+    }
+
+    function fireConfetti() {
+      const canvas = $('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const palette = ['#C85A3A', '#D9933D', '#4A6B57', '#F3E9DC', '#FAF5EE'];
+      const pieces = Array.from({ length: 68 }, () => ({
+        x: canvas.width * 0.5 + (Math.random() - 0.5) * 160,
+        y: canvas.height * 0.55,
+        vx: (Math.random() - 0.5) * 12,
+        vy: -7 - Math.random() * 9,
+        size: 5 + Math.random() * 6,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.25,
+        life: 1,
+      }));
+      const frame = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        for (const p of pieces) {
+          p.vy += 0.28;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          p.life -= 0.012;
+          if (p.life <= 0) continue;
+          alive = true;
+          ctx.save();
+          ctx.globalAlpha = p.life;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+        }
+        if (alive) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      };
+      frame();
+    }
+
+    // =========================================================================
+    // 14. AVVIO
+    // =========================================================================
+    (async () => {
+      initBokeh();
+      // 1) Carica subito le eventuali foto salvate in locale in IndexedDB
+      const stored = await idbGetAll();
+      for (const rec of stored) {
+        if (rec && rec.id && rec.imageData) localRecords.set(rec.id, rec);
+      }
+      renderAll();
+      // 2) Avvia connessione e sincronizzazione cloud Firebase
+      initFirebase();
+    })();
+  </script>
+</body>
+</html>
